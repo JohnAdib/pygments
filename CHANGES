@@ -48,6 +48,7 @@ Version 2.22.0
   * ES|QL, the Elasticsearch query language (#2876, #2968)
   * FASTA (#3019, #3420)
   * Flex scanner definitions (#3524)
+  * Go module files (#2748, #3387)
   * Magik (#2950)
   * MoonBit (#3684)
   * MUMPS (#2089)

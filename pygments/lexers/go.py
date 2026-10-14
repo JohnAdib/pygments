@@ -8,11 +8,13 @@
     :license: BSD, see LICENSE for details.
 """
 
-from pygments.lexer import RegexLexer, bygroups, words
+import re
+
+from pygments.lexer import RegexLexer, bygroups, default, include, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
 
-__all__ = ['GoLexer']
+__all__ = ['GoLexer', 'GoModLexer']
 
 
 class GoLexer(RegexLexer):
@@ -105,3 +107,54 @@ class GoLexer(RegexLexer):
             (r'[^"\\\n]+', String)
         ]
     }
+
+
+class GoModLexer(RegexLexer):
+    """For Go module (``go.mod``) files."""
+
+    name = 'Go Module'
+    url = 'https://go.dev/ref/mod#go-mod-file'
+    aliases = ['gomod', 'go-mod']
+    filenames = ['go.mod']
+    version_added = '2.22'
+
+    tokens = {
+        'root': [
+            (r'\s+', Whitespace),
+            (r'//[^\n]*', Comment.Single),
+            (words(('module', 'go', 'toolchain', 'require', 'exclude',
+                    'replace', 'retract', 'godebug', 'tool', 'ignore'),
+                   suffix=r'(?=[\s(]|$)'), Keyword, 'directive'),
+            default('directive'),
+        ],
+        'directive': [
+            (r'\n', Whitespace, '#pop'),
+            (r'\(', Punctuation, 'block'),
+            include('common'),
+        ],
+        'block': [
+            (r'\)', Punctuation, '#pop'),
+            (r'\n', Whitespace),
+            include('common'),
+        ],
+        'common': [
+            (r'[ \t\r]+', Whitespace),
+            (r'//[^\n]*', Comment.Single),
+            (r'=>', Operator),
+            (r'[()\[\],]', Punctuation),
+            (r'"', String.Double, 'string'),
+            (r'v?\d+(?:\.\d+)+(?:[-+][\w.+-]+)?(?=[\s,)\]]|$)', Number),
+            (r'[^\s()\[\],"]+', Name),
+        ],
+        'string': [
+            (r'\\.', String.Escape),
+            (r'"', String.Double, '#pop'),
+            (r'[^"\\]+', String.Double),
+        ],
+    }
+
+    def analyse_text(text):
+        if re.search(r'^[ \t]*module[ \t]+\S+', text, re.MULTILINE):
+            if re.search(r'^[ \t]*go[ \t]+\d+\.\d+', text, re.MULTILINE):
+                return 0.8
+            return 0.2
