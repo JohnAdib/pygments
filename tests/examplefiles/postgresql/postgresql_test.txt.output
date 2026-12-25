@@ -204,7 +204,7 @@
 ' '           Text.Whitespace
 '('           Punctuation
 'NEW'         Keyword
-'.'           Literal.Number.Float
+'.'           Punctuation
 '*'           Operator
 ')'           Punctuation
 ';'           Punctuation
@@ -388,7 +388,7 @@
 'FROM'        Keyword
 ' '           Text.Whitespace
 'information_schema' Name
-'.'           Literal.Number.Float
+'.'           Punctuation
 'tables'      Keyword
 '\n             ' Text.Whitespace
 'WHERE'       Keyword
@@ -424,7 +424,7 @@
 'quote_ident' Name
 '('           Punctuation
 'r'           Name
-'.'           Literal.Number.Float
+'.'           Punctuation
 'table_schema' Name
 ')'           Punctuation
 ' '           Text.Whitespace
@@ -439,7 +439,7 @@
 'quote_ident' Name
 '('           Punctuation
 'r'           Name
-'.'           Literal.Number.Float
+'.'           Punctuation
 'table_name'  Name
 ')'           Punctuation
 ' '           Text.Whitespace
