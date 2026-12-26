@@ -234,6 +234,8 @@ Version 2.22.0
     and triple-quoted strings (#3722)
   * Erlang: Recognize quoted atoms with escaped quotes, such as ``'don\'t'``,
     and numbers with underscores, such as ``1_000`` (#3746)
+  * Erlang: Support ``maybe`` expressions (``maybe``, ``else``, ``?=``) and
+    the generators ``&&``, ``<:-`` and ``<:=`` (#3762)
   * F#: Recognize hexadecimal, octal and binary literals such as ``0xFF``
     (#3699)
   * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
