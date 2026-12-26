@@ -190,6 +190,8 @@ Version 2.22.0
     ``1.0f16`` and ``1.5bf16`` (#3751)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
+  * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
+    ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
     ``88-Switch-Is-Good``, as a name, in fixed and free format (#1926, #3513)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
