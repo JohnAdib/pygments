@@ -389,6 +389,9 @@ Version 2.22.0
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
   * MATLAB: Recognize an indented ``function`` or ``properties`` after a blank
     line, and lex ``properties(obj)`` as a call (#3656)
+  * Mathematica: Recognize numbers with a base, a precision or an exponent,
+    such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
+    or on more than one line, and nested comments (#3784)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
     strings and a plain ``}`` in pragmas, and the number suffixes of the
     manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
