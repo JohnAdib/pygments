@@ -357,6 +357,8 @@ Version 2.22.0
     as ``font: { ... }`` inside a block, which were lexed as errors
   * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
     inside angle brackets that start with a number (#2285, #3635)
+  * Literate Haskell: Highlight the specification lines that start with ``<``
+    in Bird style as Haskell (#614, #3528)
   * LLVM: Add the byte type ``bN`` and the ``bitinsert``, ``bitextract`` and
     ``ptrtoaddr`` instructions (#3458)
   * Macaulay2: Update the functions, data types and other symbols to Macaulay2
