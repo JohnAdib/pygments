@@ -383,6 +383,8 @@ Version 2.22.0
     #3393)
   * Kotlin: Support a character literal with a Unicode escape, such as
     ``'\u0041'`` (#3452)
+  * Kotlin: Support nested type arguments in the bounds of the type parameters
+    of a function, such as ``fun <T : Comparable<T>> maximum()`` (#1155, #3522)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
