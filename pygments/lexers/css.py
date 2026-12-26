@@ -418,7 +418,7 @@ common_sass_tokens = {
         (rf'{_ident_char_i}+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),
-        (r'[~^*!&\[\]()<>|+=@:;,./?-]', Operator),
+        (r'[~^*!&$\[\]()<>|+=@:;,./?-]', Operator),
         (r'"', String.Double, 'string-double'),
         (r"'", String.Single, 'string-single'),
     ],
