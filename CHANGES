@@ -44,6 +44,7 @@ Version 2.22.0
 - New lexers:
 
   * Asciidoc (#3421)
+  * ES|QL, the Elasticsearch query language (#2876, #2968)
   * Flex scanner definitions (#3524)
   * Magik (#2950)
   * MoonBit (#3684)
