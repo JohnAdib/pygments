@@ -301,7 +301,7 @@ class Modula2Lexer(RegexLexer):
             # Block Comment
             (r'\(\*([^$].*?)\*\)', Comment.Multiline),
             # Template Block Comment
-            (r'/\*(.*?)\*/', Comment.Multiline),  # M2R10 + ObjM2
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),  # M2R10 + ObjM2
         ],
         'pragmas': [
             # ISO Style Pragmas

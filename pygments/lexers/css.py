@@ -195,7 +195,7 @@ class CssLexer(RegexLexer):
         ],
         'basics': [
             (r'\s+', Whitespace),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             (r'\{', Punctuation, 'content'),
             (r'(:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
             (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class.Ref)),
@@ -249,7 +249,7 @@ class CssLexer(RegexLexer):
             (r'([a-zA-Z_][\w-]*)(\s*)(:)(?![^;{}]{0,200}\{)',
              bygroups(Name, Whitespace, Punctuation), 'value-start'),
 
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
 
             # nested rules; `basics` takes a word that is not a declaration
             # as a whole, so that the rules above do not look at it again at
@@ -270,7 +270,7 @@ class CssLexer(RegexLexer):
             # for transition-property etc.
             (words(_css_properties, suffix=r'\b'), Keyword),
             (r'!important', Comment.Preproc),
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
 
             include('numeric-values'),
 
@@ -298,7 +298,7 @@ class CssLexer(RegexLexer):
             (r'([a-zA-Z_][\w-]+)(\()',
              bygroups(Name.Function.Call, Punctuation), 'function-start'),
 
-            (r'/\*[\s\S]*?\*/', Comment),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             include('numeric-values'),
             (r'[*+/<>-]', Operator),
             (r',', Punctuation),
@@ -584,7 +584,7 @@ class ScssLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'@import', Keyword, 'value'),
             (r'@for', Keyword, 'for'),
             (r'@(debug|warn|if|while)', Keyword, 'value'),
@@ -664,13 +664,13 @@ class LessCssLexer(CssLexer):
              Name.Variable),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             inherit,
         ],
         'atrule': [
             (r'@\w+', Name.Variable),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             # like a rule, the block can hold declarations, nested rules and
             # mixin calls
             (r'\{', Punctuation, ('#pop', 'content')),
@@ -683,7 +683,7 @@ class LessCssLexer(CssLexer):
             # the lookaheads below must start at a statement
             (r'\s+', Whitespace),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'(@[\w-]+)(:)', bygroups(Name.Variable, Punctuation),
              'less-value'),
@@ -711,7 +711,7 @@ class LessCssLexer(CssLexer):
             (r'@\{[\w-]+\}', Name.Variable),
             (r'@@?[\w-]+', Name.Variable),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             include('basics'),
         ],
         'less-mixin-call': [
@@ -719,7 +719,7 @@ class LessCssLexer(CssLexer):
             (r'(?=\})', Text, '#pop'),
             (r'\s+', Whitespace),
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class.Ref)),
             (r'(#)([\w-]+)', bygroups(Punctuation, Name.Attribute)),
             (r'\(', Punctuation, 'function-start'),
@@ -736,7 +736,7 @@ class LessCssLexer(CssLexer):
         ],
         'value-start': [
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'@\{[\w-]+\}', Name.Variable),
             (r'@@?[\w-]+', Name.Variable),
             # the nested properties of `font: { family: fantasy }`
@@ -745,7 +745,7 @@ class LessCssLexer(CssLexer):
         ],
         'function-start': [
             (r'//.*\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'@@?[\w-]+', Name.Variable),
             # `&:extend(.a all)`
             (r'(\.)([a-zA-Z_-][\w-]*)', bygroups(Punctuation, Name.Class.Ref)),

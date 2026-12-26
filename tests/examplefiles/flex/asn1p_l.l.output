@@ -88,23 +88,23 @@
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
-'define\tYY_FATAL_ERROR(msg)\tdo {\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'define\tYY_FATAL_ERROR(msg)\tdo {\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tfprintf(stderr,\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tfprintf(stderr,\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\t\t"lexer error at line %d, "\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\t\t"lexer error at line %d, "\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\t\t"text \\"%s\\"\\n",\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\t\t"text \\"%s\\"\\n",\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\t\tyylineno, yytext);\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\t\tyylineno, yytext);\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\texit(1);\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\texit(1);\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '\t} while(0)' Comment.Preproc
 '\n'          Text.Whitespace
@@ -199,14 +199,14 @@
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
-'define\tTYPE_LIFETIME(fyr, lyr)\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'define\tTYPE_LIFETIME(fyr, lyr)\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t(!asn1p_lexer_types_year\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t(!asn1p_lexer_types_year\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t|| (fyr && fyr <= asn1p_lexer_types_year)\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t|| (fyr && fyr <= asn1p_lexer_types_year)\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '\t|| (lyr && lyr  > asn1p_lexer_types_year))' Comment.Preproc
 '\n'          Text.Whitespace
@@ -217,14 +217,14 @@
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
-'define\tCONSTRUCT_LIFETIME(fyr, lyr)\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'define\tCONSTRUCT_LIFETIME(fyr, lyr)\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t(!asn1p_lexer_constructs_year\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t(!asn1p_lexer_constructs_year\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t|| (fyr && fyr <= asn1p_lexer_constructs_year)\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t|| (fyr && fyr <= asn1p_lexer_constructs_year)\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '\t|| (lyr && lyr  > asn1p_lexer_constructs_year))' Comment.Preproc
 '\n'          Text.Whitespace
@@ -235,50 +235,50 @@
 '\n'          Text.Whitespace
 
 '#'           Comment.Preproc
-'define\tQAPPEND(text, tlen)\tdo {\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'define\tQAPPEND(text, tlen)\tdo {\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tchar *prev_text = asn1p_lval.tv_opaque.buf;\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tchar *prev_text = asn1p_lval.tv_opaque.buf;\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tint prev_len = asn1p_lval.tv_opaque.len;\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tint prev_len = asn1p_lval.tv_opaque.len;\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tchar *p;\t\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tchar *p;\t\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\t\t\t\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\t\t\t\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tp = malloc((tlen) + prev_len + 1);\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tp = malloc((tlen) + prev_len + 1);\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tif(p == NULL) return -1;\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tif(p == NULL) return -1;\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\t\t\t\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\t\t\t\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tif(prev_text) memcpy(p, prev_text, prev_len);\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tif(prev_text) memcpy(p, prev_text, prev_len);\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tmemcpy(p + prev_len, text, tlen);\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tmemcpy(p + prev_len, text, tlen);\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-"\t\tp[prev_len + (tlen)] = '\\0';\t\t\t\\" Comment.Preproc
-'\n'          Comment.Preproc
+"\t\tp[prev_len + (tlen)] = '\\0';\t\t\t" Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\t\t\t\t\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\t\t\t\t\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tfree(asn1p_lval.tv_opaque.buf);\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tfree(asn1p_lval.tv_opaque.buf);\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tasn1p_lval.tv_opaque.buf = p;\t\t\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tasn1p_lval.tv_opaque.buf = p;\t\t\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
-'\t\tasn1p_lval.tv_opaque.len = (tlen) + prev_len;\t\\' Comment.Preproc
-'\n'          Comment.Preproc
+'\t\tasn1p_lval.tv_opaque.len = (tlen) + prev_len;\t' Comment.Preproc
+'\\\n'        Comment.Preproc
 
 '\t} while(0)' Comment.Preproc
 '\n'          Text.Whitespace

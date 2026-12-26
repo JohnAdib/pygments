@@ -51,8 +51,9 @@ class YaraLexer(RegexLexer):
             (r'(true|false)\b', Keyword.Constant),
             (r'(and|or|not|any|all)\b', Operator.Word),
             (r'\$\w+', Name.Variable),
-            (r'"[^"]*"', String.Double),
-            (r'\'[^\']*\'', String.Single),
+            # a string ends at its quote, with escapes, or at the end of the line
+            (r'"(?:[^"\\\n]|\\.)*(?:"|$)', String.Double),
+            (r'\'(?:[^\'\\\n]|\\.)*(?:\'|$)', String.Single),
             (r'\{.*?\}$', Number.Hex),
             (r'/.*?/', String.Regex),
             (r'[a-z_]\w*', Name),
