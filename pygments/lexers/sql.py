@@ -106,7 +106,8 @@ def language_callback(lexer, match):
     yield (match.start(3), String, match.group(3))
     # 4 = string contents
     if lx:
-        yield from lx.get_tokens_unprocessed(match.group(4))
+        for index, token, value in lx.get_tokens_unprocessed(match.group(4)):
+            yield match.start(4) + index, token, value
     else:
         yield (match.start(4), String, match.group(4))
     # 5 = $, 6 = delimiter, 7 = $
@@ -177,13 +178,20 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r'[+*/<>=~!@#%^&|`?-]+', Operator),
             (r'::', Operator),  # cast
             (r'\$\d+', Name.Variable),
-            (r'([0-9]*\.[0-9]*|[0-9]+)(e[+-]?[0-9]+)?', Number.Float),
-            (r'[0-9]+', Number.Integer),
+            (r'0x(?:_?[0-9a-f])+', Number.Hex),
+            (r'0o(?:_?[0-7])+', Number.Oct),
+            (r'0b(?:_?[01])+', Number.Bin),
+            # the dots of a.b and 1..10 are not part of a number
+            (r'(?:[0-9](?:_?[0-9])*\.(?!\.)(?:[0-9](?:_?[0-9])*)?'
+             r'|(?<!\.)\.[0-9](?:_?[0-9])*)(?:e[+-]?[0-9](?:_?[0-9])*)?'
+             r'|[0-9](?:_?[0-9])*e[+-]?[0-9](?:_?[0-9])*', Number.Float),
+            (r'[0-9](?:_?[0-9])*', Number.Integer),
             (r"(E)(')", bygroups(String.Affix, String.Single), 'escape-string'),
             (r"((?:U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
             (r'((?:U&)?)(")', bygroups(String.Affix, String.Name), 'quoted-ident'),
-            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)(\2)(\$)', language_callback),
+            # Dollar-quote tags are case-sensitive, unlike SQL keywords.
+            (r'(?s)(\$)([^$]*)(\$)(.*?)(\$)((?-i:\2))(\$)', language_callback),
             (r'[a-z_]\w*', Name),
 
             # psql variable in SQL
@@ -603,6 +611,10 @@ class SqlLexer(RegexLexer):
             (words(_sql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
             (words(_sql_builtins.DATATYPES, suffix=r'\b'), Name.Builtin),
             (r'[+*/<>=~!@#%^&|`?-]', Operator),
+            # a dot after a name or another dot is not part of a number
+            (r'([0-9]+\.(?!\.)[0-9]*|(?<![\w"`\].])\.[0-9]+)(e[+-]?[0-9]+)?',
+             Number.Float),
+            (r'[0-9]+e[+-]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
             # TODO: Backslash escapes?
             (r"'(''|[^'])*'", String.Single),

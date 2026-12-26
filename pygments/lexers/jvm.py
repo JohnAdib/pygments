@@ -47,7 +47,7 @@ class JavaLexer(RegexLexer):
                                                          Punctuation)),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # keywords: go before method names to avoid lexing "throw new XYZ"
             # as a method signature
             (r'(assert|break|case|catch|continue|default|do|else|finally|for|'
@@ -87,8 +87,8 @@ class JavaLexer(RegexLexer):
             (r'([0-9][0-9_]*\.([0-9][0-9_]*)?|'
              r'\.[0-9][0-9_]*)'
              r'([eE][+\-]?[0-9][0-9_]*)?[fFdD]?|'
-             r'[0-9][eE][+\-]?[0-9][0-9_]*[fFdD]?|'
-             r'[0-9]([eE][+\-]?[0-9][0-9_]*)?[fFdD]|'
+             r'[0-9][0-9_]*[eE][+\-]?[0-9][0-9_]*[fFdD]?|'
+             r'[0-9][0-9_]*([eE][+\-]?[0-9][0-9_]*)?[fFdD]|'
              r'0[xX]([0-9a-fA-F][0-9a-fA-F_]*\.?|'
              r'([0-9a-fA-F][0-9a-fA-F_]*)?\.[0-9a-fA-F][0-9a-fA-F_]*)'
              r'[pP][+\-]?[0-9][0-9_]*[fFdD]?', Number.Float),
@@ -107,7 +107,7 @@ class JavaLexer(RegexLexer):
         'module': [
             (r'\s+', Text),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'([^\W\d]|\$)[\w$]*', Name.Class, '#pop')
         ],
         'var': [
@@ -330,13 +330,14 @@ class ScalaLexer(RegexLexer):
         'constants': [
             (r'\b(this|super)\b', Name.Builtin.Pseudo),
             (r'(true|false|null)\b', Keyword.Constant),
-            (r'0[xX][0-9a-fA-F_]*', Number.Hex),
+            (r'0[xX][0-9a-fA-F_]*[lL]?', Number.Hex),
+            (r'0[bB][01][01_]*[lL]?', Number.Bin),
             (r'([0-9][0-9_]*\.[0-9][0-9_]*|\.[0-9][0-9_]*)'
              r'([eE][+-]?[0-9][0-9_]*)?[fFdD]?', Number.Float),
-            (r'[0-9]+([eE][+-]?[0-9]+)?[fFdD]', Number.Float),
-            (r'[0-9]+([eE][+-]?[0-9]+)[fFdD]?', Number.Float),
-            (r'[0-9]+[lL]', Number.Integer.Long),
-            (r'[0-9]+', Number.Integer),
+            (r'[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?[fFdD]', Number.Float),
+            (r'[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)[fFdD]?', Number.Float),
+            (r'[0-9][0-9_]*[lL]', Number.Integer.Long),
+            (r'[0-9][0-9_]*', Number.Integer),
             (r'""".*?"""(?!")', String),
             (r'"(?:\\[\s\S]|[^"\\])*"', String),
             (r"(')(\\.)(')", bygroups(String.Char, String.Escape, String.Char)),
@@ -478,7 +479,7 @@ class GosuLexer(RegexLexer):
              bygroups(using(this), Name.Function, Whitespace, Operator)),
             (r'[^\S\n]+', Whitespace),
             (r'//.*?\n', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'@[a-zA-Z_][\w.]*', Name.Decorator),
             (r'(in|as|typeof|statictypeof|typeis|typeas|if|else|foreach|for|'
              r'index|while|do|continue|break|return|try|catch|finally|this|'
@@ -614,7 +615,7 @@ class GroovyLexer(RegexLexer):
              bygroups(Whitespace, Name), ('#pop', 'base')),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             # keywords: go before method names to avoid lexing "throw new XYZ"
             # as a method signature
             (r'this\b', Keyword, ('#pop', 'after-operand')),
@@ -659,10 +660,15 @@ class GroovyLexer(RegexLexer):
             (r'[)\]}]', Operator, ('#pop', 'after-operand')),
             (r'[;{]', Operator, ('#pop', 'statement')),
             (r'[~^*!%&[(<>|+=:,./?-]', Operator, ('#pop', 'base')),
-            (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float,
+            (r'0[xX][\da-fA-F](?:_*[\da-fA-F])*[gGlLiI]?', Number.Hex,
              ('#pop', 'after-operand')),
-            (r'0x[0-9a-fA-F]+', Number.Hex, ('#pop', 'after-operand')),
-            (r'[0-9]+L?', Number.Integer, ('#pop', 'after-operand')),
+            (r'0[bB][01](?:_*[01])*[gGlLiI]?', Number.Bin,
+             ('#pop', 'after-operand')),
+            (r'\d(?:_*\d)*(?:\.\d(?:_*\d)*(?:[eE][+-]?\d(?:_*\d)*)?[gGfFdD]?|'
+             r'[eE][+-]?\d(?:_*\d)*[gGfFdD]?|[fFdD])', Number.Float,
+             ('#pop', 'after-operand')),
+            (r'0(?:_*[0-7])+[gGlLiI]?', Number.Oct, ('#pop', 'after-operand')),
+            (r'\d(?:_*\d)*[gGlLiI]?', Number.Integer, ('#pop', 'after-operand')),
             (r'\n', Whitespace)
         ],
         'class': [
@@ -961,10 +967,14 @@ class ClojureLexer(RegexLexer):
             (r'\s+', Whitespace),
 
             # numbers
-            (r'-?\d+\.\d+', Number.Float),
-            (r'-?\d+/\d+', Number),
-            (r'-?\d+', Number.Integer),
-            (r'0x-?[abcdef\d]+', Number.Hex),
+            (r'[+-]?0[xX][\da-fA-F]+N?', Number.Hex),
+            # with a radix from 2 to 36
+            (r'[+-]?(?:[2-9]|[12]\d|3[0-6])[rR][\da-zA-Z]+', Number.Integer),
+            (r'[+-]?\d+(?:\.\d*(?:[eE][+-]?\d+)?M?|[eE][+-]?\d+M?|M)',
+             Number.Float),
+            (r'[+-]?\d+/\d+', Number),
+            (r'[+-]?0[0-7]+N?', Number.Oct),
+            (r'[+-]?\d+N?', Number.Integer),
 
             # strings, symbols and characters
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
@@ -1045,7 +1055,7 @@ class TeaLangLexer(RegexLexer):
              bygroups(using(this), Name.Function, Whitespace, Operator)),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'@[a-zA-Z_][\w\.]*', Name.Decorator),
             (r'(and|break|else|foreach|if|in|not|or|reverse)\b',
              Keyword),
@@ -1233,7 +1243,7 @@ class KotlinLexer(RegexLexer):
             (r'((?:(?:' + modifiers + r')\s+)*)(fun)(\s+)',
              bygroups(using(this, state='modifiers'), Keyword.Declaration, Whitespace), 'function'),
             # Named call arguments (declaration parameters have a type after ':').
-            (r'([,(])(\s*)' + kt_id + r'(\s*)(=)(?!=)',
+            (r'([,(])(\s*)(@?[^\W\d]\w*|`[^`\n]+`)(\s*)(=)(?!=)',
              bygroups(Punctuation, Whitespace, Name.Variable, Whitespace, Operator)),
             # Operators
             (r'::|!!|\?[:.]', Operator),
@@ -1290,6 +1300,7 @@ class KotlinLexer(RegexLexer):
             (kt_id, Name.Function, '#pop')
         ],
         'generic': [
+            (r'<', Operator, '#push'),
             (r'(>)(\s*)', bygroups(Operator, Whitespace), '#pop'),
             (r':', Punctuation),
             (r'(reified|out|in)\b', Keyword),
@@ -1412,7 +1423,7 @@ class XtendLexer(RegexLexer):
              bygroups(using(this), Name.Function, Whitespace, Operator)),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'@[a-zA-Z_][\w.]*', Name.Decorator),
             (r'(assert|break|case|catch|continue|default|do|else|finally|for|'
              r'if|goto|instanceof|new|return|switch|this|throw|try|while|IF|'
@@ -1473,7 +1484,7 @@ class PigLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'--.*', Comment),
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'\\$', String.Escape),
             (r'\\', Text),
             (r'\'(?:\\[ntbrf\\\']|\\u[0-9a-f]{4}|[^\'\\\n\r])*\'', String),
@@ -1932,7 +1943,7 @@ class SarlLexer(RegexLexer):
              bygroups(using(this), Name.Function, Whitespace, Operator)),
             (r'[^\S\n]+', Whitespace),
             (r'(//.*?)(\n)', bygroups(Comment.Single, Whitespace)),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             (r'@[a-zA-Z_][\w.]*', Name.Decorator),
             (r'(as|break|case|catch|default|do|else|extends|extension|finally|'
              r'fires|for|if|implements|instanceof|new|on|requires|return|super|'

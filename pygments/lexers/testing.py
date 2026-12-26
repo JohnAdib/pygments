@@ -64,10 +64,12 @@ class GherkinLexer(RegexLexer):
             (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop:2"),
             include('comments'),
-            (r"\\\|", Name.Variable),
             (blank_run_start + '(' + blank + r'*)(\|)',
              bygroups(Text, Keyword)),
-            (r"[^|]", Name.Variable),
+            # A column name is a variable; it can have blanks inside.
+            (rf'(?:\\\||[^|\s])+(?:{blank}+(?:\\\||[^|\s])+)*', Name.Variable),
+            (blank + '+', Text),
+            (r'\n', Text),
         ],
         'scenario_sections_on_stack': [
             (feature_element_keywords,
@@ -167,25 +169,35 @@ class TAPLexer(RegexLexer):
 
     tokens = {
         'root': [
+            # YAML diagnostics may contain text that looks like nested TAP.
+            # A block ends at its closing marker or at the next opening
+            # marker with the same indentation, so that a run of opening
+            # markers without a closing one is not scanned again and again.
+            (r'^((?: {4})*  )---\n'
+             r'(?:(?!\1---\n)(?=\1|[ \t]*\n).*\n)*?^\1\.\.\.\n', Text),
+
+            # Subtests indent their TAP stream by four spaces per level.
             # A TAP version may be specified.
-            (r'^TAP version \d+\n', Name.Namespace),
+            (r'^((?: {4})*)(TAP version \d+\n)',
+             bygroups(Text, Name.Namespace)),
 
             # Specify a plan with a plan line.
-            (r'^1\.\.\d+', Keyword.Declaration, 'plan'),
+            (r'^((?: {4})*)(1\.\.\d+)',
+             bygroups(Text, Keyword.Declaration), 'plan'),
 
             # A test failure
-            (r'^(not ok)([^\S\n]*)(\d*)',
-             bygroups(Generic.Error, Text, Number.Integer), 'test'),
+            (r'^((?: {4})*)(not ok)([^\S\n]*)(\d*)',
+             bygroups(Text, Generic.Error, Text, Number.Integer), 'test'),
 
             # A test success
-            (r'^(ok)([^\S\n]*)(\d*)',
-             bygroups(Keyword.Reserved, Text, Number.Integer), 'test'),
+            (r'^((?: {4})*)(ok)([^\S\n]*)(\d*)',
+             bygroups(Text, Keyword.Reserved, Text, Number.Integer), 'test'),
 
             # Diagnostics start with a hash.
-            (r'^#.*\n', Comment),
+            (r'^((?: {4})*)(#.*\n)', bygroups(Text, Comment)),
 
             # TAP's version of an abort statement.
-            (r'^Bail out!.*\n', Generic.Error),
+            (r'^((?: {4})*)(Bail out!.*\n)', bygroups(Text, Generic.Error)),
 
             # TAP ignores any unrecognized lines.
             (r'^.*\n', Text),

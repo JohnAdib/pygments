@@ -21,6 +21,9 @@ __all__ = ['BashLexer', 'BashSessionLexer', 'TcshLexer', 'BatchLexer',
            'PowerShellSessionLexer', 'TcshSessionLexer', 'FishShellLexer',
            'ExeclineLexer']
 
+# Text in which parentheses are balanced, nested at most two deep.
+_balanced = r'[^()]*(?:\([^()]*(?:\([^()]*\)[^()]*)*\)[^()]*)*'
+
 
 class BashLexer(RegexLexer):
     """
@@ -55,7 +58,7 @@ class BashLexer(RegexLexer):
         ],
         'basic': [
             (r'\b(if|fi|else|while|in|do|done|for|then|return|function|case|'
-             r'select|break|continue|until|esac|elif)(?![\w#$?!*@-])(\s*)',
+             r'select|break|continue|until|esac|elif|coproc)(?![\w#$?!*@-])(\s*)',
              bygroups(Keyword, Whitespace)),
             (r'\b(alias|bg|bind|builtin|caller|cd|command|compgen|'
              r'complete|declare|dirs|disown|echo|enable|eval|exec|exit|'
@@ -71,9 +74,26 @@ class BashLexer(RegexLexer):
             (r'(?<!\[)!(?:[!$*^%#]|-\d+|\d+|\?(?:[^?\\\n]|\\.)*\??)',
              String.Interpol),
             (r'(\b\w+)(\s*)(\+?=)', bygroups(Name.Variable, Whitespace, Operator)),
+            # An arithmetic command, where a command can start. Without a matching
+            # ``))`` it is two subshells.
+            (r'(?:(?<![^\s;|&(){`])|(?<=for)|(?<=if)|(?<=while)|(?<=until))'
+             rf'\(\((?={_balanced}\)\))', Keyword, 'arithmetic'),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            # a here-document without its delimiter line extends to the end
+            # A here-document without its delimiter line extends to the end.
+            # The rest of the line after the delimiter is a command line,
+            # unless it has another `<<`, which would be lexed recursively
+            # and again for each line that continues it. The lookahead
+            # rejects a delimiter without a line end in one cheap scan,
+            # instead of trying the groups for each `<<`.
+            (r'(?=<<-\s*[\'"]?\\?\w+\b[^\n]*\n)'
+             r'(<<-\s*([\'"]?)\\?(\w+)\b\2)((?:(?!<<)[^\n\\]|\\[\w\W])*)'
+             r'(\n(?:[\w\W]*?^\t*\3$|[\w\W]*))',
+             bygroups(String, None, None, using(this), String)),
+            (r'(?=<<\s*[\'"]?\\?\w+\b[^\n]*\n)'
+             r'(<<\s*([\'"]?)\\?(\w+)\b\2)((?:(?!<<)[^\n\\]|\\[\w\W])*)'
+             r'(\n(?:[\w\W]*?^\3$|[\w\W]*))',
+             bygroups(String, None, None, using(this), String)),
             (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
              r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
             (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
@@ -112,6 +132,7 @@ class BashLexer(RegexLexer):
         ],
         'math': [
             (r'\)\)', Keyword, '#pop'),
+            (r'\(', Operator),  # ``((`` is no arithmetic command here
             (r'\*\*|\|\||<<|>>|[-+*/%^|&<>]', Operator),
             (r'\d+#[\da-zA-Z]+', Number),
             (r'\d+#(?! )', Number),
@@ -119,6 +140,19 @@ class BashLexer(RegexLexer):
             (r'\d+', Number),
             (r'[a-zA-Z_]\w*', Name.Variable),  # user variable
             include('root'),
+        ],
+        'arithmetic': [
+            (r'\)\)', Keyword, '#pop'),
+            # here a single ``)`` means that it was not arithmetic after all
+            include('arithmetic_group'),
+        ],
+        'arithmetic_group': [
+            (r'\(', Operator, 'arithmetic_group'),
+            (r'\)', Operator, '#pop'),
+            # only in a ``[[ ]]`` over several lines
+            (r'(?<=\s)#(?:(?!\)\)).)*', Comment.Single),
+            (r'[!#]', Operator),
+            include('math'),
         ],
         'backticks': [
             (r'`', String.Backtick, '#pop'),
@@ -182,23 +216,26 @@ class ShellSessionBaseLexer(Lexer):
             line = match.group()
 
             venv_match = self._venv.match(line)
-            if venv_match:
-                venv = venv_match.group(1)
-                venv_whitespace = venv_match.group(2)
-                insertions.append((len(curcode),
-                                   [(0, Generic.Prompt.VirtualEnv, venv)]))
-                if venv_whitespace:
-                    insertions.append((len(curcode),
-                                       [(0, Text, venv_whitespace)]))
-                line = line[venv_match.end():]
-
-            m = self._ps1rgx.match(line)
+            prompt_line = line[venv_match.end():] if venv_match else line
+            m = self._ps1rgx.match(prompt_line)
+            if venv_match and not m:
+                venv_match = None
+                m = self._ps1rgx.match(line)
             if m:
                 # To support output lexers (say diff output), the output
                 # needs to be broken by prompts whenever the output lexer
                 # changes.
                 if not insertions:
                     pos = match.start()
+
+                if venv_match:
+                    venv = venv_match.group(1)
+                    venv_whitespace = venv_match.group(2)
+                    insertions.append((len(curcode),
+                                       [(0, Generic.Prompt.VirtualEnv, venv)]))
+                    if venv_whitespace:
+                        insertions.append((len(curcode),
+                                           [(0, Text, venv_whitespace)]))
 
                 insertions.append((len(curcode),
                                    [(0, Generic.Prompt, m.group(1))]))
@@ -773,7 +810,7 @@ class PowerShellLexer(RegexLexer):
             (r'`[\'"$@-]', Punctuation),
             (r'"', String.Double, 'string'),
             (r"'([^']|'')*'", String.Single),
-            (r'(\$|@@|@)((global|script|private|env):)?\w+',
+            (r'(\$|@@|@)((global|local|script|private|using|env):)?\w+',
              Name.Variable),
             (r'({})\b'.format('|'.join(keywords)), Keyword),
             (r'-({})\b'.format('|'.join(operators)), Operator),
@@ -781,6 +818,12 @@ class PowerShellLexer(RegexLexer):
             (r'({})\s'.format('|'.join(aliases_)), Name.Builtin),
             (r'\[[a-z_\[][\w. `,\[\]]{0,128}\]', Name.Constant),  # .net [type]s
             (r'-[a-z_]\w*', Name),
+            # numbers, with a type suffix and a multiplier
+            (r'0x[\da-f]+(?:u[lsy]?|[lsyn])?(?:[kmgtp]b)?\b', Number.Hex),
+            (r'0b[01]+(?:u[lsy]?|[lsyn])?(?:[kmgtp]b)?\b', Number.Bin),
+            (r'(?:(?:\d+|(?<![\w.)\]}]))\.\d+(?:e[+-]?\d+)?|\d+e[+-]?\d+|\d+(?=d))'
+             r'(?:u[lsy]?|[lsynd])?(?:[kmgtp]b)?\b', Number.Float),
+            (r'\d+(?:u[lsy]?|[lsyn])?(?:[kmgtp]b)?\b', Number.Integer),
             (r'\w+', Name),
             (r'[.,;:@{}\[\]$()=+*/\\&%!~?^`|<>-]', Punctuation),
         ],

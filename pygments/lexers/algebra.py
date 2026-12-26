@@ -32,7 +32,12 @@ class GAPLexer(RegexLexer):
         'root': [
             (r'#.*$', Comment.Single),
             (r'"(?:[^"\\]|\\.)*"', String),
-            (r'[()\[\]{}]', Punctuation),
+            (r'[()\[\]{},;]', Punctuation),
+
+            # intercept range expressions first
+            (r'([0-9]+)(\s*)(\.\.)', bygroups(Number.Integer, Whitespace, Operator)),
+            (r'(\.\.)(\s*)([0-9]+)', bygroups(Operator, Whitespace, Number.Integer)),
+
             (r'''(?x)\b(?:
                 if|then|elif|else|fi|
                 for|while|do|od|
@@ -54,16 +59,25 @@ class GAPLexer(RegexLexer):
                    BindGlobal|BIND_GLOBAL
               )\b''',
              Name.Builtin),
-            (r'\.|,|:=|;|=|\+|-|\*|/|\^|>|<', Operator),
+            (r':=|=|->|\+|-|\*|/|\^|<>|>=|<=|>|<', Operator),
             (r'''(?x)\b(?:
                 and|or|not|mod|in
               )\b''',
              Operator.Word),
+
+            # numbers
+            (r'(?:\d+(?:_\d+)*\.(?!\.)(?:\d+(?:_\d+)*)?|\.\d+(?:_\d+)*)'
+             r'(?:[eEf][+-]?\d+)?', Number.Float),
+            (r'\d+(?:_\d+)*[eEf][+-]?\d+', Number.Float),
+            (r'\d+(?:_\d+)*', Number.Integer),
+
             (r'''(?x)
               (?:\w+|`[^`]*`)
               (?:::\w+|`[^`]*`)*''', Name.Variable),
-            (r'[0-9]+(?:\.[0-9]*)?(?:e[0-9]+)?', Number),
-            (r'\.[0-9]+(?:e[0-9]+)?', Number),
+
+            # single dot operator matched last to permit e.g. ".1" as a float
+            (r'\.', Operator),
+
             (r'.', Text)
         ],
     }
@@ -173,9 +187,12 @@ class MathematicaLexer(RegexLexer):
     def _multi_escape(entries):
         return '({})'.format('|'.join(re.escape(entry) for entry in entries))
 
+    _precision = r'`{1,2}(?:\d+(?:\.\d*)?)?'
+    _exponent = r'\*\^-?\d+'
+
     tokens = {
         'root': [
-            (r'(?s)\(\*.*?\*\)', Comment),
+            (r'\(\*', Comment, 'comment'),
 
             # Named character escapes, e.g. \[Nu], \[CapitalAlpha].
             (r'\\\[[A-Za-z][A-Za-z0-9]*\]', String.Escape),
@@ -185,14 +202,25 @@ class MathematicaLexer(RegexLexer):
             (r'#\d*', Name.Variable),
             (r'[a-zA-Z]+[a-zA-Z0-9]*', Name),
 
-            (r'-?\d+\.\d*', Number.Float),
-            (r'-?\d*\.\d+', Number.Float),
+            # a base (16^^FF), a precision (1.5`20) and an exponent (1.5*^3)
+            (r'-?\d+\^\^[\da-zA-Z]+(?:\.[\da-zA-Z]*)?'
+             rf'(?:{_precision})?(?:{_exponent})?', Number),
+            (rf'-?(?:\d+\.\d*|\.\d+)(?:{_precision})?(?:{_exponent})?',
+             Number.Float),
+            (rf'-?\d+(?:{_precision}(?:{_exponent})?|{_exponent})',
+             Number.Float),
             (r'-?\d+', Number.Integer),
 
             (words(operators), Operator),
             (words(punctuation), Punctuation),
-            (r'".*?"', String),
+            (r'"[^"\\]*(?:\\[\s\S][^"\\]*)*"?', String),
             (r'\s+', Text.Whitespace),
+        ],
+        'comment': [
+            (r'[^(*]+', Comment),
+            (r'\(\*', Comment, '#push'),
+            (r'\*\)', Comment, '#pop'),
+            (r'[(*]', Comment),
         ],
     }
 

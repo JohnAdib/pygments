@@ -36,7 +36,7 @@ class ProtoBufLexer(RegexLexer):
             (r'[ \t]+', Whitespace),
             (r'[,;{}\[\]()<>]', Punctuation),
             (r'/(\\\n)?/(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?\*[\s\S]*?\*(\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?\*[\s\S]*?(?:\*(\\\n)?/|\Z)', Comment.Multiline),
             (words((
                 'import', 'option', 'optional', 'required', 'repeated',
                 'reserved', 'default', 'packed', 'ctype', 'extensions', 'to',
@@ -121,7 +121,7 @@ class ThriftLexer(RegexLexer):
         'comments': [
             (r'#.*$', Comment),
             (r'//.*?\n', Comment),
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
         ],
         'stringescape': [
             (r'\\([\\nrt"\'])', String.Escape),
@@ -388,7 +388,7 @@ class PuppetLexer(RegexLexer):
 
         'comments': [
             (r'(\s*)(#.*)$', bygroups(Whitespace, Comment)),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
         ],
 
         'operators': [
@@ -484,7 +484,7 @@ class RslLexer(RegexLexer):
             (r'--.*?\n', Comment),
             (r'<:.*?:>', Comment),
             (r'\{!.*?!\}', Comment),
-            (r'/\*.*?\*/', Comment),
+            (r'/\*.*?(?:\*/|\Z)', Comment),
             (r'^([ \t]*)([\w]+)([ \t]*)(:[^:])', bygroups(Whitespace,
                 Name.Function, Whitespace, Text)),
             (r'(^[ \t]*)([\w]+)([ \t]*)(\([\w\s,]*\))([ \t]*)(is|as)',
@@ -559,7 +559,7 @@ class MscgenLexer(RegexLexer):
         ],
         'comments': [
             (r'(?://|#).*?\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'[ \t\r\n]+', Whitespace)
         ]
     }
@@ -640,7 +640,7 @@ class AlloyLexer(RegexLexer):
         'root': [
             (r'--.*?$', Comment.Single),
             (r'//.*?$', Comment.Single),
-            (r'/\*.*?\*/', Comment.Multiline),
+            (r'/\*.*?(?:\*/|\Z)', Comment.Multiline),
             text_tuple,
             (r'(module|open)(\s+)', bygroups(Keyword.Namespace, Whitespace),
                 'module'),
@@ -945,7 +945,7 @@ class SnowballLexer(ExtendedRegexLexer):
             (r'\d+', Number.Integer),
             (r"'", String.Single, 'string'),
             (r'[()]', Punctuation),
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*', Comment.Single),
             (r'[!*+\-/<=>]=|[-=]>|<[+-]|[$*+\-/<=>?\[\]]', Operator),
             (words(('as', 'get', 'hex', 'among', 'define', 'decimal',

@@ -51,8 +51,15 @@ class IniLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'[;#].*', Comment.Single),
+            # a quoted string on a line of its own, such as an item of a list
+            (r'''("[^"\n]*"|'[^'\n]*')(,?)([ \t]*)([;#].*)?$''',
+             bygroups(String, String, Whitespace, Comment.Single)),
             (r'(\[.*?\])([ \t]*)$', bygroups(Keyword, Whitespace)),
-            (rf'''{_key}([ \t]*)([=:])([ \t]*)(["'])''',
+            # a quoted key can have a delimiter inside
+            (r'''("[^"\n]*"|'[^'\n]*')([ \t]*)([=:])([ \t]*)(["'])''',
+             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
+             "quoted_value"),
+            (rf'''(?!["']){_key}([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
             (rf'{_first_key}([ \t]*)([=:])([ \t]*)((?:[^;#\n \t][^;#\n]*)?)(\\)(\s+)',
@@ -845,6 +852,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('basic'),
             include('whitespace'),
 
+            # A minus sign is an operator here, not part of a name.  The
+            # block and assignment rules in ``basic`` scan a whole word
+            # before they fail on it, so matching a run of dashes keeps a
+            # long run from being re-scanned at every position.
+            (r'-+', Operator),
+
             # Strings
             (r'(".*")', bygroups(String.Double)),
 
@@ -857,9 +870,12 @@ class TerraformLexer(ExtendedRegexLexer):
             include('identifier'),
             include('punctuation'),
             (r'[0-9]+', Number),
-            # A word that no rule accepts: take all of it at once, since the
-            # rules of the 'basic' state scan the whole word each time they fail.
-            (r'[0-9a-zA-Z_-]+', Error),
+
+            # Bare words, e.g. the provider reference in ``provider = aws``.
+            # Taking the whole word at once also keeps the rules of 'basic',
+            # which scan the whole word each time they fail, from re-scanning
+            # the rest of it at every position.
+            (r'[a-zA-Z_][\w-]*', Name),
         ],
         'basic': [
             (r'\s*/\*', Comment.Multiline, 'comment'),

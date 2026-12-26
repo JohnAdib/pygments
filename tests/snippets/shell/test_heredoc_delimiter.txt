@@ -18,20 +18,24 @@ QUOTED
 ---tokens---
 'cat'         Text
 ' '           Text.Whitespace
-'<<EOF\nnot EOFX the end\nreal\nEOF' Literal.String
+'<<EOF'       Literal.String
+'\nnot EOFX the end\nreal\nEOF' Literal.String
 '\n'          Text.Whitespace
 
 'cat'         Text
 ' '           Text.Whitespace
-"<<'END'\nbody $END more\nEND" Literal.String
+"<<'END'"     Literal.String
+'\nbody $END more\nEND' Literal.String
 '\n'          Text.Whitespace
 
 'cat'         Text
 ' '           Text.Whitespace
-'<<-STRIP\n\tindented\n spaces\n STRIP\n\tSTRIP' Literal.String
+'<<-STRIP'    Literal.String
+'\n\tindented\n spaces\n STRIP\n\tSTRIP' Literal.String
 '\n'          Text.Whitespace
 
 'cat'         Text
 ' '           Text.Whitespace
-'<<"QUOTED"\nbody QUOTEDx\nQUOTED' Literal.String
+'<<"QUOTED"'  Literal.String
+'\nbody QUOTEDx\nQUOTED' Literal.String
 '\n'          Text.Whitespace
