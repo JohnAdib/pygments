@@ -123,6 +123,8 @@ Version 2.22.0
   * HTML: Hide the empty anchors of ``lineanchors`` from assistive technology
     with ``aria-hidden`` (#2848)
   * RTF: Look up the style of each token type only once
+  * SVG: Write adjacent tokens with the same style as one ``<tspan>``, for
+    smaller output
   * Terminal, Terminal256, IRC, Groff, Image: Give the same output when a
     formatter instance is used for another ``format()`` call, with the line
     numbers starting at 1 and without the text of the previous call
