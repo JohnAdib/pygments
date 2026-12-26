@@ -660,10 +660,15 @@ class GroovyLexer(RegexLexer):
             (r'[)\]}]', Operator, ('#pop', 'after-operand')),
             (r'[;{]', Operator, ('#pop', 'statement')),
             (r'[~^*!%&[(<>|+=:,./?-]', Operator, ('#pop', 'base')),
-            (r'[0-9][0-9]*\.[0-9]+([eE][0-9]+)?[fd]?', Number.Float,
+            (r'0[xX][\da-fA-F](?:_*[\da-fA-F])*[gGlLiI]?', Number.Hex,
              ('#pop', 'after-operand')),
-            (r'0x[0-9a-fA-F]+', Number.Hex, ('#pop', 'after-operand')),
-            (r'[0-9]+L?', Number.Integer, ('#pop', 'after-operand')),
+            (r'0[bB][01](?:_*[01])*[gGlLiI]?', Number.Bin,
+             ('#pop', 'after-operand')),
+            (r'\d(?:_*\d)*(?:\.\d(?:_*\d)*(?:[eE][+-]?\d(?:_*\d)*)?[gGfFdD]?|'
+             r'[eE][+-]?\d(?:_*\d)*[gGfFdD]?|[fFdD])', Number.Float,
+             ('#pop', 'after-operand')),
+            (r'0(?:_*[0-7])+[gGlLiI]?', Number.Oct, ('#pop', 'after-operand')),
+            (r'\d(?:_*\d)*[gGlLiI]?', Number.Integer, ('#pop', 'after-operand')),
             (r'\n', Whitespace)
         ],
         'class': [
