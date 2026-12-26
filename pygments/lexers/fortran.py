@@ -25,9 +25,10 @@ class FortranLexer(RegexLexer):
     Additional options accepted:
 
     `backslash_escapes`
-        Treat backslashes in strings as escape characters (default: ``True``).
-        Set to ``False`` for code where backslashes are ordinary characters,
-        such as GNU Fortran code compiled without ``-fbackslash``.
+        Treat backslashes in strings as escape characters (default: ``False``).
+        A backslash is an ordinary character in Fortran, and in GNU Fortran
+        unless it is compiled with ``-fbackslash``; set this to ``True`` for
+        code that is compiled with it, or for a compiler with C-style strings.
 
         .. versionadded:: 2.22
     """
@@ -40,16 +41,9 @@ class FortranLexer(RegexLexer):
     flags = re.IGNORECASE | re.MULTILINE
 
     def __init__(self, **options):
-        if not get_bool_opt(options, 'backslash_escapes', True):
-            cls = self.__class__
-            if 'no-backslash' not in cls._all_tokens:
-                tokendefs = cls.get_tokendefs()
-                tokendefs['strings'] = [
-                    (r'"(?:""|[^"])*"', String.Double),
-                    (r"'(?:''|[^'])*'", String.Single),
-                ]
-                cls.process_tokendef('no-backslash', tokendefs)
-            self._tokens = cls._all_tokens['no-backslash']
+        escapes = get_bool_opt(options, 'backslash_escapes', False)
+        self._tokens = self.__class__.get_variant_tokens(
+            'escapes' if escapes else 'literal')
         RegexLexer.__init__(self, **options)
 
     # Data Types: INTEGER, REAL, COMPLEX, LOGICAL, CHARACTER and DOUBLE PRECISION
@@ -59,7 +53,8 @@ class FortranLexer(RegexLexer):
     # Builtins:
     # http://gcc.gnu.org/onlinedocs/gcc-3.4.6/g77/Table-of-Intrinsic-Functions.html
 
-    tokens = {
+    token_variants = True
+    _states = {
         'root': [
             (r'^#.*\n', Comment.Preproc),
             (r'!.*\n', Comment),
@@ -178,11 +173,6 @@ class FortranLexer(RegexLexer):
             (r'\.(eq|ne|lt|le|gt|ge|not|and|or|eqv|neqv)\.', Operator.Word),
         ],
 
-        'strings': [
-            (r'(?s)"(\\.|[^"\\])*"', String.Double),
-            (r"(?s)'(\\.|[^'\\])*'", String.Single),
-        ],
-
         'nums': [
             (r'\d+(?![.e])(_([1-9]|[a-z]\w*))?', Number.Integer),
             (r'[+-]?\d*\.\d+([ed][-+]?\d+)?(_([1-9]|[a-z]\w*))?', Number.Float),
@@ -190,6 +180,26 @@ class FortranLexer(RegexLexer):
             (r'[+-]?\d+(\.\d*)?[ed][-+]?\d+(_([1-9]|[a-z]\w*))?', Number.Float),
         ],
     }
+
+    tokens = {
+        # a quote is written twice inside a string
+        'literal': {
+            **_states,
+            'strings': [
+                (r'"(?:""|[^"])*"', String.Double),
+                (r"'(?:''|[^'])*'", String.Single),
+            ],
+        },
+        'escapes': {
+            **_states,
+            # an unterminated string ends at the end of the text
+            'strings': [
+                (r'(?s)"(?:\\.|[^"\\])*(?:"|\\?\Z)', String.Double),
+                (r"(?s)'(?:\\.|[^'\\])*(?:'|\\?\Z)", String.Single),
+            ],
+        },
+    }
+    del _states
 
 
 class FortranFixedLexer(RegexLexer):

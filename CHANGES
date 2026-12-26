@@ -316,9 +316,9 @@ Version 2.22.0
     (#3745)
   * Fish: Recognize the braces of a brace expansion, such as ``{a,b}``, as
     operators (#3798)
-  * Fortran: Add the ``backslash_escapes`` option, which, when false, lexes a
-    backslash in a string as an ordinary character, as GNU Fortran does without
-    ``-fbackslash`` (#1508, #3370)
+  * Fortran: Lex a backslash in a string as an ordinary character, as GNU
+    Fortran does by default, and add the ``backslash_escapes`` option for code
+    compiled with ``-fbackslash`` (#1508, #3370)
   * GAP: Recognize integers, floats such as ``1.5``, ``2e3`` and ``1_000.5``,
     ranges such as ``[1..5]``, and the operators ``->``, ``<>``, ``<=`` and
     ``>=``; lex ``,`` and ``;`` as punctuation (#2896)
