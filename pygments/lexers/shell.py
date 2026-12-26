@@ -918,7 +918,7 @@ class FishShellLexer(RegexLexer):
             (r'#.*\n', Comment),
             (r'\\[\w\W]', String.Escape),
             (r'(\b\w+)(\s*)(=)', bygroups(Name.Variable, Whitespace, Operator)),
-            (r'[\[\]()=]', Operator),
+            (r'[\[\]{}()=]', Operator),
             (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
              r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
             (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
