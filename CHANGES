@@ -349,6 +349,9 @@ Version 2.22.0
     (#2683, #3306, #3716)
   * Makefile: Recognize ``::=`` and ``:::=`` as variable assignment operators
     (#3710)
+  * Makefile: Support ``define`` ... ``endef`` blocks with a body that is not
+    indented, nested ones, and ``override``, ``export`` and ``unexport`` before
+    ``define`` (#1744, #3231)
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
   * Markdown: Support fenced code blocks with four or more backticks, and with
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
