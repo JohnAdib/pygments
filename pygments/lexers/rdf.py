@@ -272,8 +272,8 @@ class TurtleLexer(RegexLexer):
             (r'#([^\n]+|$)', Comment),
 
             (r'\b(true|false)\b', Literal),
+            (r'[+\-]?(?:\d+(?:\.\d*)?|\.\d+)[eE][+\-]?\d+', Number.Float),
             (r'[+\-]?\d*\.\d+', Number.Float),
-            (r'[+\-]?\d*(:?\.\d+)?E[+\-]?\d+', Number.Float),
             (r'[+\-]?\d+', Number.Integer),
             (r'[\[\](){}.;,:^]', Punctuation),
 

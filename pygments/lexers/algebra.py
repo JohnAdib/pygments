@@ -187,9 +187,12 @@ class MathematicaLexer(RegexLexer):
     def _multi_escape(entries):
         return '({})'.format('|'.join(re.escape(entry) for entry in entries))
 
+    _precision = r'`{1,2}(?:\d+(?:\.\d*)?)?'
+    _exponent = r'\*\^-?\d+'
+
     tokens = {
         'root': [
-            (r'(?s)\(\*.*?\*\)', Comment),
+            (r'\(\*', Comment, 'comment'),
 
             # Named character escapes, e.g. \[Nu], \[CapitalAlpha].
             (r'\\\[[A-Za-z][A-Za-z0-9]*\]', String.Escape),
@@ -199,14 +202,25 @@ class MathematicaLexer(RegexLexer):
             (r'#\d*', Name.Variable),
             (r'[a-zA-Z]+[a-zA-Z0-9]*', Name),
 
-            (r'-?\d+\.\d*', Number.Float),
-            (r'-?\d*\.\d+', Number.Float),
+            # a base (16^^FF), a precision (1.5`20) and an exponent (1.5*^3)
+            (r'-?\d+\^\^[\da-zA-Z]+(?:\.[\da-zA-Z]*)?'
+             rf'(?:{_precision})?(?:{_exponent})?', Number),
+            (rf'-?(?:\d+\.\d*|\.\d+)(?:{_precision})?(?:{_exponent})?',
+             Number.Float),
+            (rf'-?\d+(?:{_precision}(?:{_exponent})?|{_exponent})',
+             Number.Float),
             (r'-?\d+', Number.Integer),
 
             (words(operators), Operator),
             (words(punctuation), Punctuation),
-            (r'".*?"', String),
+            (r'"[^"\\]*(?:\\[\s\S][^"\\]*)*"?', String),
             (r'\s+', Text.Whitespace),
+        ],
+        'comment': [
+            (r'[^(*]+', Comment),
+            (r'\(\*', Comment, '#push'),
+            (r'\*\)', Comment, '#pop'),
+            (r'[(*]', Comment),
         ],
     }
 

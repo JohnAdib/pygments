@@ -68,9 +68,11 @@ class MatlabLexer(RegexLexer):
             # `\b` due to e.g. `5. + .5`).  The negative lookahead on operators
             # avoids including the dot in `1./x` (the dot is part of `./`).
             (rf'(?<!\w)((\d+\.\d+)|(\d*\.\d+)|(\d+\.(?!{_operators})))'
-             r'([eEf][+-]?\d+)?(?!\w)', Number.Float),
-            (r'\b\d+[eEf][+-]?[0-9]+\b', Number.Float),
-            (r'\b\d+\b', Number.Integer),
+             r'([eEf][+-]?\d+)?[ij]?(?!\w)', Number.Float),
+            (r'\b\d+[eEf][+-]?[0-9]+[ij]?\b', Number.Float),
+            (r'\b0[xX][\da-fA-F]+(?:[us](?:8|16|32|64))?\b', Number.Hex),
+            (r'\b0[bB][01]+(?:[us](?:8|16|32|64))?\b', Number.Bin),
+            (r'\b\d+[ij]?\b', Number.Integer),
 
             # punctuation:
             (r'[\[\](){}:@.,]', Punctuation),
@@ -3205,11 +3207,14 @@ class OctaveLexer(RegexLexer):
             (r'[\[\](){}:@.,]', Punctuation),
             (r'[=:;]', Punctuation),
 
-            (r'"[^"]*"', String),
+            # the closing quote is missing in an incomplete string
+            (r'"(?:""|\\[\s\S]|[^"\\\n])*"?', String),
 
-            (r'(\d+\.\d*|\d*\.\d+)([eEf][+-]?[0-9]+)?', Number.Float),
-            (r'\d+[eEf][+-]?[0-9]+', Number.Float),
-            (r'\d+', Number.Integer),
+            (r'(\d+\.\d*|\d*\.\d+)([eEf][+-]?[0-9]+)?(?:[ijIJ]\b)?', Number.Float),
+            (r'\d+[eEf][+-]?[0-9]+(?:[ijIJ]\b)?', Number.Float),
+            (r'0[xX][\da-fA-F]+(?:[us](?:8|16|32|64))?', Number.Hex),
+            (r'0[bB][01]+(?:[us](?:8|16|32|64))?', Number.Bin),
+            (r'\d+(?:[ijIJ]\b)?', Number.Integer),
 
             # quote can be transpose, instead of string:
             # (not great, but handles common cases...)
