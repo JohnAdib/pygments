@@ -836,6 +836,16 @@ Version 2.22.0
   * Delphi, Portugol: Fix quadratic running time on many ``{`` or ``(*``
     without a closing ``}`` or ``*)``; such a comment runs to the end of the
     text
+  * Django/Jinja, Twig, Lasso, Modula-2, Component Pascal and the lexers that
+    embed them: Fix quadratic running time on many unclosed ``{#``, ``<!--``
+    or ``(*``; such a comment runs to the end of the text
+  * Haml, Scaml, Pug, Slim: Fix quadratic running time on many ``#{`` without
+    a ``}``; such an interpolation runs to the end of the line
+  * Boogie, Silver, YARA, Handlebars, Org Mode, Red, REBOL, tiddler, Wikitext:
+    Fix quadratic running time on many unclosed ``{``, ``{{`` or ``{{{``, on a
+    long word without ``=`` or ``@``, and in Org Mode on many unclosed ``=``,
+    ``*`` and other markup; the text of Org Mode markup without its end is
+    limited to 1000 characters
 
 - Other fixed bugs:
 
