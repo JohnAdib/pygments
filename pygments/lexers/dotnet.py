@@ -86,7 +86,7 @@ class CSharpLexer(RegexLexer):
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
-                (r'/[*].*?[*]/', Comment.Multiline),
+                (r'/[*].*?(?:[*]/|\Z)', Comment.Multiline),
                 (r'\n', Whitespace),
                 (words((
                     '>>>=', '>>=', '<<=', '<=', '>=', '+=', '-=', '*=', '/=',
@@ -235,7 +235,7 @@ class NemerleLexer(RegexLexer):
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
-                (r'/[*].*?[*]/', Comment.Multiline),
+                (r'/[*].*?(?:[*]/|\Z)', Comment.Multiline),
                 (r'\n', Whitespace),
                 (r'(\$)(\s*)(")', bygroups(String, Whitespace, String),
                     'splice-string'),
@@ -872,7 +872,7 @@ class XppLexer(RegexLexer):
             (r'[^\S\n]+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
             (r'//[^\n]*?\n', Comment.Single),
-            (r'/[*][^\n]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'\n', Whitespace),
             (words(OPERATORS), Operator),
             (r'=~|!=|==|<<|>>|[-+/*%=<>&^|]', Operator),

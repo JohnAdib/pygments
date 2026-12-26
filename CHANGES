@@ -192,6 +192,8 @@ Version 2.22.0
     prompts that follow a ``[...]`` prefix without a space (#3194)
   * Shell sessions: Keep the last line of a session that does not end with a
     newline, which was lost with ``ensurenl=False`` (#3592, #3601)
+  * Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
+    that span several lines
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
     ends the parameter list, so that the text of the comment is not lexed as
     code (#1139, #3667)
@@ -652,7 +654,8 @@ Version 2.22.0
     here-strings (#3461)
   * Rust: Fix quadratic running time on many raw strings with ``#`` without a
     closing delimiter; such a string runs to the end of the text
-  * Dart: Fix quadratic running time on many unclosed ``/*``; such a comment
+  * Dart, C#, CSS, D, Go, Java, JavaScript, Prolog, Verilog and many other
+    lexers: Fix quadratic running time on many unclosed ``/*``; such a comment
     runs to the end of the text (#3739)
 
 - Other fixed bugs:

@@ -221,7 +221,7 @@ class CFamilyLexer(RegexLexer):
                          Comment.PreprocFile, using(this), Comment.Single)),
             # a backslash that does not start a line continuation
             (r'(?:[^/\\\n]|\\(?![^\S\n]*\n))+', Comment.Preproc),
-            (r'/[*][\s\S]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'//[^\n]*\n', Comment.Single, '#pop'),
             (r'/', Comment.Preproc),
             (r'\\[^\S\n]*\n', Comment.Preproc),

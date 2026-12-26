@@ -106,7 +106,7 @@ class ClayLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'//[^\n]*$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (words(('public', 'private', 'import', 'as', 'record', 'variant',
                     'instance', 'define', 'overload', 'default',
                     'external', 'alias', 'rvalue', 'ref',
@@ -199,7 +199,7 @@ class ValaLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'\\\n', Text),  # line continuation
             (r'//(\n|[\s\S]*?[^\\]\n)', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
         ],
         'statements': [
             (r'(?s)""".*?"""', String),  # verbatim strings
