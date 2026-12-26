@@ -418,6 +418,8 @@ Version 2.22.0
     case-sensitively, as ``$Tag$ ... $Tag$`` (#3566)
   * PostgreSQL, psql, PL/pgSQL: Recognize digit separators in decimal numbers,
     such as ``1_000`` and ``1.2_5e1_0`` (#3561)
+  * PostgreSQL, psql, PL/pgSQL: Lex the dot of a qualified name, such as
+    ``s.id``, as punctuation (#3779)
   * PostScript: Recognize immediately evaluated names such as ``//name``
     (#1487, #3264)
   * PowerShell: Support the membership operators ``-in``, ``-notin`` and their
