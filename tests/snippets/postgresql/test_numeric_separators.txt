@@ -4,7 +4,7 @@ SELECT 1_000, 1.2_5e1_0, .0_25, 12_34_56, 1__0;
 ---tokens---
 'SELECT'      Keyword
 ' '           Text.Whitespace
-'1_000'       Literal.Number.Float
+'1_000'       Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
 '1.2_5e1_0'   Literal.Number.Float
@@ -13,10 +13,10 @@ SELECT 1_000, 1.2_5e1_0, .0_25, 12_34_56, 1__0;
 '.0_25'       Literal.Number.Float
 ','           Punctuation
 ' '           Text.Whitespace
-'12_34_56'    Literal.Number.Float
+'12_34_56'    Literal.Number.Integer
 ','           Punctuation
 ' '           Text.Whitespace
-'1'           Literal.Number.Float
+'1'           Literal.Number.Integer
 '__0'         Name
 ';'           Punctuation
 '\n'          Text.Whitespace

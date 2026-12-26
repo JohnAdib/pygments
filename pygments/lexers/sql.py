@@ -178,9 +178,14 @@ class PostgresLexer(PostgresBase, RegexLexer):
             (r'[+*/<>=~!@#%^&|`?-]+', Operator),
             (r'::', Operator),  # cast
             (r'\$\d+', Name.Variable),
-            (r'((?:[0-9](?:_?[0-9])*)?\.(?:[0-9](?:_?[0-9])*)?'
-             r'|[0-9](?:_?[0-9])*)(e[+-]?[0-9](?:_?[0-9])*)?', Number.Float),
-            (r'[0-9]+', Number.Integer),
+            (r'0x(?:_?[0-9a-f])+', Number.Hex),
+            (r'0o(?:_?[0-7])+', Number.Oct),
+            (r'0b(?:_?[01])+', Number.Bin),
+            # the dots of a.b and 1..10 are not part of a number
+            (r'(?:[0-9](?:_?[0-9])*\.(?!\.)(?:[0-9](?:_?[0-9])*)?'
+             r'|(?<!\.)\.[0-9](?:_?[0-9])*)(?:e[+-]?[0-9](?:_?[0-9])*)?'
+             r'|[0-9](?:_?[0-9])*e[+-]?[0-9](?:_?[0-9])*', Number.Float),
+            (r'[0-9](?:_?[0-9])*', Number.Integer),
             (r"(E)(')", bygroups(String.Affix, String.Single), 'escape-string'),
             (r"((?:U&)?)(')", bygroups(String.Affix, String.Single), 'string'),
             # quoted identifier
