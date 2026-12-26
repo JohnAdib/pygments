@@ -238,6 +238,9 @@ Version 2.22.0
     punctuation (#3669)
   * Dart: Highlight the class modifiers of Dart 3 (``base``, ``interface``,
     ``sealed``), ``mixin class`` and ``extension type`` (#3752)
+  * Dart: Recognize conditional imports such as
+    ``if (dart.library.io) 'io.dart'`` and comments in ``import`` and
+    ``export`` directives (#3739)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` like other URIs (#2695, #3431)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
@@ -647,6 +650,8 @@ Version 2.22.0
     here-strings (#3461)
   * Rust: Fix quadratic running time on many raw strings with ``#`` without a
     closing delimiter; such a string runs to the end of the text
+  * Dart: Fix quadratic running time on many unclosed ``/*``; such a comment
+    runs to the end of the text (#3739)
 
 - Other fixed bugs:
 
