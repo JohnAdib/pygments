@@ -129,7 +129,16 @@ def test_lineanchors():
     fmt = HtmlFormatter(**optdict)
     fmt.format(tokensource, outfile)
     html = outfile.getvalue()
-    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-1\" name=\"foo-1\" href=\"#foo-1\">", html)
+    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-1\" name=\"foo-1\" "
+                     "href=\"#foo-1\" tabindex=\"-1\" aria-hidden=\"true\"></a>", html)
+
+
+def test_lineanchors_with_linenos():
+    # the empty anchor is hidden from assistive technology, and it is not a
+    # link if the line numbers are
+    outfile = StringIO()
+    HtmlFormatter(lineanchors="foo", linenos=True).format(tokensource, outfile)
+    assert '<a id="foo-1" name="foo-1" aria-hidden="true"></a>' in outfile.getvalue()
 
 
 def test_lineanchors_with_startnum():
@@ -138,7 +147,7 @@ def test_lineanchors_with_startnum():
     fmt = HtmlFormatter(**optdict)
     fmt.format(tokensource, outfile)
     html = outfile.getvalue()
-    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-5\" name=\"foo-5\" href=\"#foo-5\">", html)
+    assert re.search("<pre>\\s*<span>\\s*</span>\\s*<a id=\"foo-5\" name=\"foo-5\" href=\"#foo-5\" ", html)
 
 
 def test_valid_output():
