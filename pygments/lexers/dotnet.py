@@ -148,7 +148,8 @@ class CSharpLexer(RegexLexer):
             ],
             'numbers_float': [
                 (rf"({cs_digits}\.{cs_digits}([eE][+-]?{cs_digits})?[fFdDmM]?)|"
-                 rf"(\.{cs_digits}([eE][+-]?{cs_digits})?[fFdDmM]?)|"
+                 # the second dot of the range 1..2 doesn't start a number
+                 rf"((?<!\.)\.{cs_digits}([eE][+-]?{cs_digits})?[fFdDmM]?)|"
                  rf"({cs_digits}([eE][+-]?{cs_digits})[fFdDmM]?)|"
                  rf"({cs_digits}[fFdDmM])", Number.Float),
             ],
