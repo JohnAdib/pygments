@@ -266,6 +266,7 @@ Version 2.22.0
     only the first one (#2506, #3394)
   * Haskell: Recognize character literals with longer escapes, such as
     ``'\DEL'``, ``'\^A'`` and ``'\x1F'`` (#3742)
+  * Haskell: Support the ``\^\`` escape in strings (#3763)
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error
   * HTTP: Look up the lexer of the body by the content type regardless of its
     case, such as ``Application/JSON``, as media types are case-insensitive
