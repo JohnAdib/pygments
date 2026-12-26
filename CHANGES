@@ -395,6 +395,9 @@ Version 2.22.0
   * Less: Lex the blocks of at-rules like ``@media``, and nested rules, mixin
     calls, nested at-rules, detached ruleset calls and nested properties such
     as ``font: { ... }`` inside a block, which were lexed as errors
+  * Less: Lex operators separately from variables and comments in values, as in
+    ``16px/@line-height`` and ``1px+/* gap */@offset``, and ``\@`` as an
+    escape (#3539)
   * LilyPond: Lex bass figures and their modifiers, such as ``\\`` and ``/``,
     inside angle brackets that start with a number (#2285, #3635)
   * Liquid: Support the whitespace control of tags and output, such as
