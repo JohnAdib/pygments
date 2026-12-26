@@ -7,6 +7,8 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- Add the ``emacs-dark`` style (#2922, by Štěpán Němec).
+
 - **Potential breakage:**
   HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
