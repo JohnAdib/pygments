@@ -4,8 +4,10 @@ class\nodoc\iso _TestAdd is UnitTest
 fun\inline(500), nodoc\ ref refuel() => None
 fun refuel() => None
 fun \one /* \\ /* nested */ */, // \
-  two(0Xf_f), three(0B10), four('\\')\ @entry() => None
+  two(0Xf_f), three(0B10), four(a, b'/* c */)\ @entry() => None
+class \mutate_only(aor, ror)\ _Mutated
 struct \packed\ @Point
+use @printf[I32](fmt: Pointer[U8] tag)
 if \likely\ true then None end
 'a'; if \likely\ 'b' then None end
 "\\"; if \likely\ true then None end
@@ -106,7 +108,13 @@ class /* prefix */ \Mark_2'\ _T
 ' '           Text
 'four'        Name.Decorator
 '('           Punctuation
-"'\\\\'"      Literal.String.Char
+'a'           Name
+','           Punctuation
+' '           Text
+"b'"          Name
+'/*'          Comment.Multiline
+' c '         Comment.Multiline
+'*/'          Comment.Multiline
 ')'           Punctuation
 '\\'          Punctuation
 ' '           Text
@@ -120,6 +128,21 @@ class /* prefix */ \Mark_2'\ _T
 'None'        Name.Builtin.Type
 '\n'          Text
 
+'class'       Keyword
+' '           Text
+'\\'          Punctuation
+'mutate_only' Name.Decorator
+'('           Punctuation
+'aor'         Name
+','           Punctuation
+' '           Text
+'ror'         Name
+')'           Punctuation
+'\\'          Punctuation
+' '           Text
+'_Mutated'    Name.Class
+'\n'          Text
+
 'struct'      Keyword
 ' '           Text
 '\\'          Punctuation
@@ -128,6 +151,26 @@ class /* prefix */ \Mark_2'\ _T
 ' '           Text
 '@'           Punctuation
 'Point'       Name.Class
+'\n'          Text
+
+'use'         Keyword
+' '           Text
+'@'           Punctuation
+'printf'      Name
+'['           Punctuation
+'I32'         Name.Builtin.Type
+']'           Punctuation
+'('           Punctuation
+'fmt'         Name
+':'           Punctuation
+' '           Text
+'Pointer'     Name.Builtin.Type
+'['           Punctuation
+'U8'          Name.Builtin.Type
+']'           Punctuation
+' '           Text
+'tag'         Keyword
+')'           Punctuation
 '\n'          Text
 
 'if'          Keyword
