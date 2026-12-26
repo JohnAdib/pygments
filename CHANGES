@@ -109,6 +109,8 @@ Version 2.22.0
     preprocessor directives, file names and shebang lines (#1209, #3731)
   * LaTeX: Use the monospaced font, ``\texttt``, for the ``mono`` style
     (#1115, #3780)
+  * LaTeX: no longer defines the legacy ``\PYZat``, ``\PYZlb`` and ``\PYZrb``
+    macros (obsolete since 2010). Regenerate older LaTeX that uses them
   * HTML: Put an empty ``<span></span>`` at the start of the line number
     column in table layout, like the source column, so that HTML parsers do
     not collapse a leading blank line (#1168, #3719)
