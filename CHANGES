@@ -342,6 +342,9 @@ Version 2.22.0
     ``^`` and ``~``
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
     and the escape sequences ``\o101``, ``\u{1F600}`` (#3691)
+  * OCaml, ReasonML: Recognize floats without an exponent and hexadecimal
+    floats, such as ``1.5`` and ``0x1.8p3``, and the number suffixes ``l``,
+    ``L`` and ``n`` (#3759)
   * Org Mode: Lex a target such as ``<<target>>`` as a target
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
