@@ -598,6 +598,8 @@ Version 2.22.0
     before a prompt, so that output that starts with parentheses, as in
     ``(cached) result``, stays output (#3564)
   * Shen: Fix input that ends inside a declaration, such as ``(define`` (#3793)
+  * Smalltalk: Recognize the receiver of a message with keyword selectors
+    that starts on its own line (#911, #3495)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
