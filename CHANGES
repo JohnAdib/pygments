@@ -171,6 +171,9 @@ Version 2.22.0
   * ABAP: Highlight the keywords ``FINAL`` and ``NO-GAPS?`` (#2604, #3389)
   * ABAP: Recognize escaped delimiters in string templates, such as ``|A\|B|``
     and ``|\{x\}|`` (#3546)
+  * Ada: Recognize the exponents of numbers, such as ``1E6`` and
+    ``2#1010#E3``, the characters ``'a'`` as character literals, and lex the
+    ranges as in ``1..10`` as two integers (#3770)
   * AMPL, Elpi, Erlang, F#, Func, JSLT, Jsonnet, Mosel, Nit, Opa, Rocq, Scheme,
     WebAssembly, Zeek: Fix number literal lexing
   * Angular2, Django/Jinja, Handlebars, Smarty, Twig: Lex complete numeric
