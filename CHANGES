@@ -199,6 +199,8 @@ Version 2.22.0
   * Bash: Support the arithmetic command ``(( ... ))``, also in
     ``for ((;;))`` (#1068, #3733)
   * Bash: Recognize ``coproc`` as a keyword (#3790)
+  * Bash: Highlight the redirections and pipelines after the delimiter of a
+    here-document, such as ``cat <<EOF >out.txt`` (#326, #3423)
   * Bash, Fish, Tcsh: End a here-document at the line that contains only the
     delimiter, and not at the first occurrence of the delimiter in its body;
     a here-document without delimiter goes to the end of text (#3591, #3606)
@@ -217,6 +219,9 @@ Version 2.22.0
     followed by blanks and a newline, as compilers do (#2258, #3130)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
+  * C++: Recognize the method after a constructor with a body, and the
+    definition of a member function outside its class, such as
+    ``void A::f()`` (#2547, #3395)
   * C#: Recognize the ``u8`` suffix of UTF-8 string literals, such as
     ``"hello"u8`` (#3767)
   * C#: Lex the expressions in the holes of interpolated strings, such as
@@ -224,8 +229,12 @@ Version 2.22.0
     as separate tokens (#3643, #3644)
   * C#: Lex ranges such as ``x[1..2]`` and ``x[..3]`` with the number after
     the dots as an integer (#3777)
+  * C#: Recognize hexadecimal and Unicode escapes in character literals, such
+    as ``'\x41'``, ``'\u0041'`` and ``'\U00000041'`` (#3448)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
+  * CMake: Do not end a quoted argument at an escaped quote, such as
+    ``"say \"hello\""`` (#3437)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
     ``88-Switch-Is-Good``, as a name, in fixed and free format (#1926, #3513)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
@@ -267,6 +276,8 @@ Version 2.22.0
     ``export`` directives (#3739)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` like other URIs (#2695, #3431)
+  * Delphi: Fix a ``EndOfText`` error when the text ends after the name of a
+    function (#3794)
   * Devicetree: Support macros and comments in byte strings, such as
     ``[FOO_BYTE 0F /* LUT0 */]`` (#3541)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
@@ -276,6 +287,8 @@ Version 2.22.0
     console, R console, Ruby irb session, sqlite3 console, Raw token data:
     Keep the last line of a text that does not end with a newline, as for the
     shell sessions, with a prompt that has no code after it (#3592)
+  * Elixir: Recognize underscores in binary, octal and hexadecimal integer
+    literals, such as ``0xFF_FF`` (#3500)
   * Elm: Recognize character literals such as ``'a'`` and ``'\u{1F600}'``,
     strings with three quotes that have a quote inside, hexadecimal numbers,
     and floats such as ``1.5`` and ``1e-3`` (#3774)
@@ -350,6 +363,8 @@ Version 2.22.0
     multi-line list, as a string (#2844, #3579)
   * J: Lex primitives that are an operator followed by ``.`` or ``:`` as one
     operator (#1149, #3412)
+  * Java: Recognize floats with more than one digit before the exponent or
+    the suffix, such as ``12e3`` and ``1_000F`` (#3450)
   * Java: Lex octal escapes such as ``'\123'`` in character literals, and
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * Java: Lex ``module`` as a name unless it starts an actual module
@@ -594,6 +609,8 @@ Version 2.22.0
     before a prompt, so that output that starts with parentheses, as in
     ``(cached) result``, stays output (#3564)
   * Shen: Fix input that ends inside a declaration, such as ``(define`` (#3793)
+  * Smalltalk: Recognize the receiver of a message with keyword selectors
+    that starts on its own line (#911, #3495)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
@@ -616,6 +633,8 @@ Version 2.22.0
     ``\u{...}``, and lex the integers of the ranges ``0...5`` and ``0..<n`` as
     integers (#3773)
   * SystemVerilog: Fix lexing of DPI imports such as ``import "DPI-C"`` (#2765)
+  * TAP: Highlight nested subtests, which are indented by four spaces per
+    level (#1085, #3492)
   * Tcl: Allow any character except ``}`` in ``${name}`` variables (#965,
     #3398)
   * Tcl: Fix backslash substitutions such as ``\n``, ``\$``, ``\}``, octal and
@@ -647,6 +666,8 @@ Version 2.22.0
     comment that starts with a token that begins with ``(`` (#2901, #3385)
   * Vala: Recognize identifiers with an ``@`` prefix, such as ``@class``
     (#2859, #2862)
+  * Vala: Recognize regular expression literals, such as ``/^a@b$/i``
+    (#2860, #3497)
   * VB.NET: Support decimal literals with digit separators (``1_000_000L``,
     ``1_234.56``) (#3653)
   * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
