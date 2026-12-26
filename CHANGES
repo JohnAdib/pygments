@@ -338,6 +338,9 @@ Version 2.22.0
   * Haskell: Recognize character literals with longer escapes, such as
     ``'\DEL'``, ``'\^A'`` and ``'\x1F'`` (#3742)
   * Haskell: Support the ``\^\`` escape in strings (#3763)
+  * HLSL: Guess the lexer for a compute shader, which has a
+    ``[numthreads(...)]`` entry point with system-value semantics (#2881,
+    #3532)
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error
   * HTTP: Look up the lexer of the body by the content type regardless of its
     case, such as ``Application/JSON``, as media types are case-insensitive
