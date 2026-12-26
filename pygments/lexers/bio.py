@@ -51,7 +51,7 @@ class FastaLexer(RegexLexer):
         'header': [
             (r'\n', Text, '#pop'),
             (r'[ \t\r]+', Whitespace),
-            (r'[^\s]+', Name.Tag, 'description'),
+            (r'\S+', Name.Tag, 'description'),
         ],
         'description': [
             (r'[ \t\r]+', Whitespace),
