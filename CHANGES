@@ -648,6 +648,8 @@ Version 2.22.0
     and not at the end of the text (#1108, #3481)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
   * SQL: Recognize floats such as ``1.5``, ``.5`` and ``1e-3`` (#3775)
+  * SQLite console: Yield the offsets of the tokens of a command from the
+    start of the text (#3649)
   * Stan: Highlight the names of user-defined functions, and lex a number
     without a decimal point or an exponent, such as ``3`` as int (#3469)
   * Swift: Lex the backslash of a key path, such as ``\.name`` or
