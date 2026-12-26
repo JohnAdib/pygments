@@ -399,6 +399,8 @@ Version 2.22.0
     ``L`` and ``n`` (#3759)
   * OCaml, ReasonML: Lex an identifier that starts with an underscore, such as
     ``__FUNCTION__`` or ``_x``, as one name (#3227)
+  * OpenSCAD: Lex the dot of member access, such as ``a.x``, as punctuation,
+    and recognize numbers such as ``.5``, ``1.`` and ``1E-3`` (#3787)
   * Org Mode: Lex a target such as ``<<target>>`` as a target
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
