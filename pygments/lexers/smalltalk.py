@@ -46,8 +46,10 @@ class SmalltalkLexer(RegexLexer):
             (r'([a-zA-Z]\w{0,100}:)(\s*)(\w+)',
              bygroups(Name.Function, Text, Name.Variable)),
             # a name followed by a keyword selector, possibly after comments,
-            # is the receiver of a message and not a unary method header
-            (r'^([a-zA-Z]\w*)(?!(?:\s|"[^"]*")*[a-zA-Z]\w*:(?!=))(\s*)$',
+            # is the receiver of a message and not a unary method header;
+            # the `\b` keeps the lookahead from running for each shorter
+            # match of the name
+            (r'^([a-zA-Z]\w*)\b(?!(?:\s|"[^"]*")*[a-zA-Z]\w*:(?!=))(\s*)$',
              bygroups(Name.Function, Text)),
             (r'^([-+*/\\~<>=|&!?,@%]+)(\s*)(\w+)(\s*)$',
              bygroups(Name.Function, Text, Name.Variable, Text)),
