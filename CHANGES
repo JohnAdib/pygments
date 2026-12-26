@@ -566,6 +566,8 @@ Version 2.22.0
   * T-SQL: Lex ``LEFT`` and ``RIGHT`` before ``JOIN`` or ``OUTER JOIN``,
     possibly with a join hint such as ``MERGE``, as keywords (#1540, #3444)
   * T-SQL: Support the ``N`` of a Unicode string such as ``N'text'`` (#3403)
+  * Turtle: Recognize numbers with an exponent, such as ``1.5e3``, ``1e3`` and
+    ``.5E-2`` (#3782)
   * TypeScript: Fix the values in an object that initializes a ``const``,
     ``let`` or ``var``, as in ``let o = { a: true, b: 1 }`` (#1403, #3664)
   * Typst: Lex chained inline code such as ``#datetime.today().display("foo")``,
