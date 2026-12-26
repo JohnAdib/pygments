@@ -279,6 +279,8 @@ Version 2.22.0
     ``0x1.8p1`` as one number, accept ``_`` between the digits of decimal
     floats (``1_000.5``), and accept the ``i`` of imaginary literals after
     every kind of number (#3586)
+  * Go: Highlight the escape sequences of rune and string literals, and lex
+    raw strings as backtick strings (#3218)
   * GraphQL: Lex type system definitions and block strings, and fix floats
   * Groovy: Fix recognition of division operator (#538, #3659)
   * Hare: Don't highlight ``as`` and ``is`` at the start of an identifier such
