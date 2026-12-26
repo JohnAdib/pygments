@@ -235,6 +235,9 @@ Version 2.22.0
     as ``'\x41'``, ``'\u0041'`` and ``'\U00000041'`` (#3448)
   * C#: Recognize the ``file`` modifier of a ``struct``, ``interface`` or
     ``delegate``, and highlight the name of a ``file class`` (#3363)
+  * C#: End an attribute at the ``]`` after its arguments, and not at one
+    inside a string argument, such as ``[Route("api/[controller]")]``
+    (#1993, #3375)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * CMake: Do not end a quoted argument at an escaped quote, such as
