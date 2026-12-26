@@ -114,8 +114,9 @@ class SLexer(RegexLexer):
             (r'[TF]\b', Name.Builtin.Pseudo),
         ],
         'numbers': [
-            # hex number
-            (r'0[xX][a-fA-F0-9]+([pP][0-9]+)?[Li]?', Number.Hex),
+            # hex number, optionally with a fraction and a binary exponent
+            (r'0[xX]([a-fA-F0-9]+(\.[a-fA-F0-9]*)?|\.[a-fA-F0-9]+)'
+             r'([pP][+-]?[0-9]+)?[Li]?', Number.Hex),
             # decimal number
             (r'[+-]?([0-9]+(\.[0-9]+)?|\.[0-9]+|\.)([eE][+-]?[0-9]+)?[Li]?',
              Number),
