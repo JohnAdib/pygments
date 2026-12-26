@@ -385,6 +385,8 @@ Version 2.22.0
     #3393)
   * Kotlin: Support a character literal with a Unicode escape, such as
     ``'\u0041'`` (#3452)
+  * Kotlin: Support nested type arguments in the bounds of the type parameters
+    of a function, such as ``fun <T : Comparable<T>> maximum()`` (#1155, #3522)
   * Kuin: Don't accept a colon before the exponent of a float literal
     (``1.5:e+3``)
   * Kusto: Lex ``$left`` and ``$right``, ``in~`` and ``!in~`` and more string
@@ -461,6 +463,9 @@ Version 2.22.0
     prefix, and numbers with ``_`` separators such as ``1_000`` and ``0x1F_FF``
   * PHP: Support the escapes ``\u{...}``, ``\e``, ``\v`` and ``\f`` in strings,
     and floats that start with a dot, such as ``.5`` (#3778)
+  * Pony: Highlight annotations, such as ``\nodoc\`` and ``\inline(500),
+    nodoc\``, the ``@`` of a FFI call, and ``#alias``, and lex a name with a
+    prime, such as ``if'``, as a name (#3519)
   * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings
     (#3706)
   * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
@@ -540,6 +545,8 @@ Version 2.22.0
     the LaTeX ``\PY{...}`` argument) (#3590)
   * R console: Keep a prompt line without any code, such as a lone ``>``, in
     its place before the output that follows it (#3460)
+  * REBOL, Red: Support parentheses in quoted file literals, such as
+    ``%"Photos (2026)/a (1).jpg"``, and in comment blocks (#3520)
   * Registry: Lex a ``hex:`` or ``hex(n):`` value that continues on the next
     line after a ``\`` as one value (#3486)
   * Rexx: Recognize hex or binary strings such as ``'0A'x`` or
@@ -602,6 +609,9 @@ Version 2.22.0
     ``#"a "b" c"#`` (#3734)
   * Swift: Recognize regex literals with extended delimiters, such as
     ``#/(\d+)/#`` (#3750)
+  * Swift: Recognize the delimiters of a block comment inside a run of ``/``
+    and ``*``, so that ``/***/`` is a comment and ``/* a //* b */ c */`` has a
+    nested comment (#767, #3521)
   * Swift: Recognize hexadecimal floats such as ``0x1.8p3`` and the escape
     ``\u{...}``, and lex the integers of the ranges ``0...5`` and ``0..<n`` as
     integers (#3773)

@@ -521,7 +521,8 @@ class SwiftLexer(RegexLexer):
             (r'[^*/]+', Comment.Multiline),
             (r'/\*', Comment.Multiline, '#push'),
             (r'\*/', Comment.Multiline, '#pop'),
-            (r'[*/]+', Comment.Multiline)
+            # a run of slashes and asterisks that stops before a delimiter
+            (r'(?:/(?!\*)|\*(?!/))+', Comment.Multiline)
         ],
         'module': [
             (r'\n', Whitespace, '#pop'),
