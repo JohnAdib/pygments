@@ -317,6 +317,9 @@ Version 2.22.0
   * JSON5: End block comments at the first ``*/`` (#3740)
   * JSON5: Lex numbers such as ``3.14159``, ``1e+5`` and ``-NaN`` as one
     token, and recognize unquoted keys that start with ``$``
+  * Jsonnet: Recognize text blocks that end at their own ``|||``, including
+    ``|||-``, verbatim strings with doubled quotes, such as ``@'it''s'``, also
+    as field names, and block comments that end at the first ``*/`` (#3766)
   * Julia console, MATLAB session: Keep the text in its order and do not lose
     it, e.g. with a ``help?>`` or ``shell>`` prompt of Julia (#3598, #3600)
   * Kotlin: Support nested block comments (#3613)
