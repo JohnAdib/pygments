@@ -86,7 +86,7 @@ class CSharpLexer(RegexLexer):
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
-                (r'/[*].*?[*]/', Comment.Multiline),
+                (r'/[*].*?(?:[*]/|\Z)', Comment.Multiline),
                 (r'\n', Whitespace),
                 (words((
                     '>>>=', '>>=', '<<=', '<=', '>=', '+=', '-=', '*=', '/=',
@@ -101,6 +101,8 @@ class CSharpLexer(RegexLexer):
                 (r'(?:\$@|@\$)"(""|[^"])*"', String),
                 (r'@"(""|[^"])*"', String),
                 (r'\$?"(\\\\|\\[^\\]|[^"\\\n])*["\n]', String),
+                # UTF-8 string literal suffix (C# 11)
+                (r'(?<=")[uU]8\b', String.Affix),
                 (r"'\\.'|'[^\\]'", String.Char),
                 (r"[0-9]+(\.[0-9]*)?([eE][+-][0-9]+)?"
                  r"[flFLdD]?|0[xX][0-9a-fA-F]+[Ll]?", Number),
@@ -233,7 +235,7 @@ class NemerleLexer(RegexLexer):
                 (r'[^\S\n]+', Whitespace),
                 (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
                 (r'//.*?\n', Comment.Single),
-                (r'/[*].*?[*]/', Comment.Multiline),
+                (r'/[*].*?(?:[*]/|\Z)', Comment.Multiline),
                 (r'\n', Whitespace),
                 (r'(\$)(\s*)(")', bygroups(String, Whitespace, String),
                     'splice-string'),
@@ -870,7 +872,7 @@ class XppLexer(RegexLexer):
             (r'[^\S\n]+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
             (r'//[^\n]*?\n', Comment.Single),
-            (r'/[*][^\n]*?[*]/', Comment.Multiline),
+            (r'/[*][\s\S]*?(?:[*]/|\Z)', Comment.Multiline),
             (r'\n', Whitespace),
             (words(OPERATORS), Operator),
             (r'=~|!=|==|<<|>>|[-+/*%=<>&^|]', Operator),

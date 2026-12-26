@@ -32,7 +32,7 @@ class GLShaderLexer(RegexLexer):
         'root': [
             (r'#(?:.*\\\n)*.*$', Comment.Preproc),
             (r'//.*$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'\+|-|~|!=?|\*|/|%|<<|>>|<=?|>=?|==?|&&?|\^|\|\|?',
              Operator),
             (r'[?:]', Operator),  # quick hack for ternary
@@ -163,7 +163,7 @@ class HLSLShaderLexer(RegexLexer):
         'root': [
             (r'#(?:.*\\\n)*.*$', Comment.Preproc),
             (r'//.*$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'\+|-|~|!=?|\*|/|%|<<|>>|<=?|>=?|==?|&&?|\^|\|\|?',
              Operator),
             (r'[?:]', Operator),  # quick hack for ternary
@@ -416,7 +416,7 @@ class AsymptoteLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuation
             (r'//(\n|[\s\S]*?[^\\]\n)', Comment),
-            (r'/(\\\n)?\*[\s\S]*?\*(\\\n)?/', Comment),
+            (r'/(\\\n)?\*[\s\S]*?(?:\*(\\\n)?/|\Z)', Comment),
         ],
         'statements': [
             # simple string (TeX friendly)
@@ -713,7 +713,7 @@ class PovrayLexer(RegexLexer):
 
     tokens = {
         'root': [
-            (r'/\*[\w\W]*?\*/', Comment.Multiline),
+            (r'/\*[\w\W]*?(?:\*/|\Z)', Comment.Multiline),
             (r'//.*$', Comment.Single),
             (r'(?s)"(?:\\.|[^"\\])+"', String.Double),
             (words((

@@ -43,7 +43,7 @@ class GoLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'(\\)(\n)', bygroups(Text, Whitespace)),  # line continuations
             (r'//(.*?)$', Comment.Single),
-            (r'/(\\\n)?[*][\s\S]*?[*](\\\n)?/', Comment.Multiline),
+            (r'/(\\\n)?[*][\s\S]*?(?:[*](\\\n)?/|\Z)', Comment.Multiline),
             (r'(import|package)\b', Keyword.Namespace),
             (r'(var|func|struct|type|interface|const)\b',
              Keyword.Declaration),
@@ -65,6 +65,7 @@ class GoLexer(RegexLexer):
                 'complex64', 'complex128', 'byte', 'rune',
                 'string', 'bool', 'error', 'uintptr', 'any', 'comparable'), suffix=r'\b'),
              Keyword.Type),
+            # https://go.dev/ref/spec
             # imaginary_lit
             (rf'(?:{_hex_float}|{_dec_float}|{_int_lit})i', Number),
             # float_lit
@@ -79,20 +80,28 @@ class GoLexer(RegexLexer):
             (r'0[xX](_?[0-9a-fA-F])+', Number.Hex),
             # -- decimal_lit
             (r'0|[1-9](_?[0-9])*', Number.Integer),
-            # char_lit
-            (r"""'(\\['"\\abfnrtv]|\\x[0-9a-fA-F]{2}|\\[0-7]{1,3}"""
-             r"""|\\u[0-9a-fA-F]{4}|\\U[0-9a-fA-F]{8}|[^\\])'""",
-             String.Char),
-            # StringLiteral
+            # rune_lit
+            (r"(')(\\(?:[0-7]{3}|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}"
+             r"|['\\abfnrtv]))(')",
+             bygroups(String.Char, String.Escape, String.Char)),
+            (r"'[^'\\\n]'", String.Char),
+            # string_lit
             # -- raw_string_lit
-            (r'`[^`]*`', String),
+            (r'`[^`]*`', String.Backtick),
             # -- interpreted_string_lit
-            (r'"(\\\\|\\[^\\]|[^"\\])*"', String),
-            # Tokens
+            (r'"[^"\\\n]*"', String), # single token in simple cases
+            (r'"', String, 'string'),
+            # operators
             (r'(<<=|>>=|<<|>>|<=|>=|&\^=|&\^|\+=|-=|\*=|/=|%=|&=|\|=|\^=|&&|\|\|'
              r'|<-|\+\+|--|==|!=|:=|[+\-*/%&!=<>|^])', Operator),
+            # punctuation
             (r'\.\.\.|[()\[\]{}.,;:~]', Punctuation),
             # identifier
             (r'[^\W\d]\w*', Name.Other),
+        ],
+        'string': [
+            (r'\\([0-7]{3}|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|["\\abfnrtv])', String.Escape),
+            (r'[^"\\\n]*"', String, '#pop'),
+            (r'[^"\\\n]+', String)
         ]
     }

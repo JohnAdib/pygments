@@ -1568,7 +1568,7 @@ class ColdfusionLexer(RegexLexer):
     tokens = {
         'root': [
             (r'//.*?\n', Comment.Single),
-            (r'/\*[\s\S]*?\*/', Comment.Multiline),
+            (r'/\*[\s\S]*?(?:\*/|\Z)', Comment.Multiline),
             (r'\+\+|--', Operator),
             (r'[-+*/^&=!]', Operator),
             (r'<=|>=|<|>|==', Operator),
