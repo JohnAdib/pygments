@@ -266,6 +266,9 @@ Version 2.22.0
     console, R console, Ruby irb session, sqlite3 console, Raw token data:
     Keep the last line of a text that does not end with a newline, as for the
     shell sessions, with a prompt that has no code after it (#3592)
+  * Elm: Recognize character literals such as ``'a'`` and ``'\u{1F600}'``,
+    strings with three quotes that have a quote inside, hexadecimal numbers,
+    and floats such as ``1.5`` and ``1e-3`` (#3774)
   * Erlang: Lex sigils on strings (``~"text"``, ``~b[text]``, ``~S/text/``)
     and triple-quoted strings (#3722)
   * Erlang: Recognize quoted atoms with escaped quotes, such as ``'don\'t'``,
