@@ -780,7 +780,7 @@
 ' '           Text.Whitespace
 '='           Operator
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 'b'           Name
 ')'           Punctuation
@@ -4300,7 +4300,7 @@
 ' '           Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 'num'         Name
 ')'           Punctuation
@@ -4369,7 +4369,7 @@
 ' '           Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 'permissions' Name
 ')'           Punctuation
