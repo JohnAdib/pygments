@@ -602,6 +602,9 @@ Version 2.22.0
     ``#"a "b" c"#`` (#3734)
   * Swift: Recognize regex literals with extended delimiters, such as
     ``#/(\d+)/#`` (#3750)
+  * Swift: Recognize the delimiters of a block comment inside a run of ``/`` and
+    ``*``, so that ``/***/`` is a comment and ``/* a //* b */ c */`` has a
+    nested comment (#767, #3521)
   * Swift: Recognize hexadecimal floats such as ``0x1.8p3`` and the escape
     ``\u{...}``, and lex the integers of the ranges ``0...5`` and ``0..<n`` as
     integers (#3773)
