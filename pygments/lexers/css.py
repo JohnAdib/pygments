@@ -177,6 +177,14 @@ _all_units = _angle_units + _frequency_units + _length_units + \
     _resolution_units + _time_units + _flex_units
 
 
+# An escape is a backslash and up to six hex digits, which take one whitespace
+# character after them, or a backslash and any other character but a newline.
+# The alternatives must not overlap, otherwise a run of escapes backtracks.
+_escape = (r'\\(?:(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{1,5}(?![0-9a-fA-F]))\s?'
+           r'|[^\n0-9a-fA-F])')
+_ident_char = rf'(?:[\w-]|{_escape})'
+
+
 class CssLexer(RegexLexer):
     """
     For CSS (Cascading Style Sheets).
@@ -197,9 +205,9 @@ class CssLexer(RegexLexer):
             (r'\s+', Whitespace),
             (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
             (r'\{', Punctuation, 'content'),
-            (r'(:{1,2})([\w-]+)', bygroups(Punctuation, Name.Decorator)),
-            (r'(\.)([\w-]+)', bygroups(Punctuation, Name.Class.Ref)),
-            (r'(#)([\w-]+)', bygroups(Punctuation, Name.Attribute)),
+            (rf'(:{{1,2}})({_ident_char}+)', bygroups(Punctuation, Name.Decorator)),
+            (rf'(\.)({_ident_char}+)', bygroups(Punctuation, Name.Class.Ref)),
+            (rf'(#)({_ident_char}+)', bygroups(Punctuation, Name.Attribute)),
             # at-rules whose block holds declarations, like a rule does
             (r'(@)(font-face|property|counter-style|font-palette-values|'
              r'position-try|view-transition)\b',
@@ -207,8 +215,8 @@ class CssLexer(RegexLexer):
             # the selectors of a keyframes block are percentages
             (r'(@)((?:-[a-z]+-)?keyframes)\b',
              bygroups(Punctuation, Keyword), 'keyframes'),
-            (r'(@)([\w-]+)', bygroups(Punctuation, Keyword), 'atrule'),
-            (r'[\w-]+', Name.Tag),
+            (rf'(@)({_ident_char}+)', bygroups(Punctuation, Keyword), 'atrule'),
+            (rf'{_ident_char}+', Name.Tag),
             (r'[~^*!%&$\[\]()<>|+=@:;,./?-]', Operator),
             (r'"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
@@ -243,10 +251,11 @@ class CssLexer(RegexLexer):
             (words(_vendor_prefixes,), Keyword.Pseudo),
             (r'('+r'|'.join(_css_properties)+r')(\s*)(:)',
              bygroups(Keyword, Whitespace, Punctuation), 'value-start'),
-            (r'([-]+[a-zA-Z_][\w-]*)(\s*)(:)', bygroups(Name.Variable, Whitespace, Punctuation),
+            (rf'([-]+(?:[a-zA-Z_]|{_escape}){_ident_char}*)(\s*)(:)',
+             bygroups(Name.Variable, Whitespace, Punctuation),
              'value-start'),
             # not `a:hover {` or `a::before {`, the selector of a nested rule
-            (r'([a-zA-Z_][\w-]*)(\s*)(:)(?![^;{}]{0,200}\{)',
+            (rf'((?:[a-zA-Z_]|{_escape}){_ident_char}*)(\s*)(:)(?![^;{{}}]{{0,200}}\{{)',
              bygroups(Name, Whitespace, Punctuation), 'value-start'),
 
             (r'/\*[\s\S]*?(?:\*/|\Z)', Comment),
@@ -403,7 +412,7 @@ common_sass_tokens = {
         (r'\.', Punctuation, 'class'),
         (r'#\{', String.Interpol, 'interpolation'),
         (r'#', Punctuation, 'id'),
-        (r'[\w-]+', Name.Tag),
+        (rf'{_ident_char}+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),
         (r'[~^*!&\[\]()<>|+=@:;,./?-]', Operator),
@@ -430,19 +439,19 @@ common_sass_tokens = {
     ],
 
     'pseudo-class': [
-        (r'[\w-]+', Name.Decorator),
+        (rf'{_ident_char}+', Name.Decorator),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'class': [
-        (r'[\w-]+', Name.Class.Ref),
+        (rf'{_ident_char}+', Name.Class.Ref),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'id': [
-        (r'[\w-]+', Name.Attribute),
+        (rf'{_ident_char}+', Name.Attribute),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],

@@ -251,6 +251,9 @@ Version 2.22.0
     (#3267)
   * CSS, Sass, SCSS, Less: Lex eight-digit hex colors with an alpha channel as
     one token, and only hexadecimal digits after ``#`` as a hex color (#3609)
+  * CSS, Sass, SCSS, Less: Recognize backslash escapes in identifiers, such as
+    ``.w-1\/2`` and
+    ``--vscode-editorBracketHighlight-unexpectedBracket\.foreground`` (#3650)
   * Cypher: Lex query parameters such as ``$name`` and the ``=~`` operator
     (#3725)
   * Cypher: Recognize floats such as ``3.14`` and ``6.022E23``, and
