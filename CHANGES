@@ -481,6 +481,8 @@ Version 2.22.0
     names, and ``-`` as an operator (#3568)
   * ThingsDB: Support ThingsDB 1.14.2: the constants ``WPO``, ``HID`` and
     ``IDX`` and new functions such as ``uuid()`` and ``render()`` (#3554)
+  * TNT: Keep the rule of the last line of a text, such as ``premise`` in
+    ``a=a premise``, and the text before a line number that ends it (#3757)
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
