@@ -271,6 +271,8 @@ Version 2.22.0
     ``export`` directives (#3739)
   * Debian Sourcelist: Lex the URI after an options block such as
     ``[trusted=yes]`` like other URIs (#2695, #3431)
+  * Devicetree: Support macros and comments in byte strings, such as
+    ``[FOO_BYTE 0F /* LUT0 */]`` (#3541)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
     image (#3622)
   * Dylan session, Elixir iex session, Erlang erl session, Literate Agda,
