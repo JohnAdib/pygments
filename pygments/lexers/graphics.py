@@ -38,12 +38,11 @@ class GLShaderLexer(RegexLexer):
             (r'[?:]', Operator),  # quick hack for ternary
             (r'\bdefined\b', Operator),
             (r'[;{}(),\[\]]', Punctuation),
-            # FIXME when e is present, no decimal point needed
-            (r'[+-]?\d*\.\d+([eE][-+]?\d+)?', Number.Float),
-            (r'[+-]?\d+\.\d*([eE][-+]?\d+)?', Number.Float),
-            (r'0[xX][0-9a-fA-F]*', Number.Hex),
-            (r'0[0-7]*', Number.Oct),
-            (r'[1-9][0-9]*', Number.Integer),
+            (r'(?:(?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)'
+             r'(?:lf|LF|[fF])?', Number.Float),
+            (r'0[xX][0-9a-fA-F]*[uU]?', Number.Hex),
+            (r'0[0-7]*[uU]?', Number.Oct),
+            (r'[1-9][0-9]*[uU]?', Number.Integer),
             (words((
                 # Storage qualifiers
                 'attribute', 'const', 'uniform', 'varying',
@@ -168,13 +167,12 @@ class HLSLShaderLexer(RegexLexer):
              Operator),
             (r'[?:]', Operator),  # quick hack for ternary
             (r'\bdefined\b', Operator),
-            (r'[;{}(),.\[\]]', Punctuation),
-            # FIXME when e is present, no decimal point needed
-            (r'[+-]?\d*\.\d+([eE][-+]?\d+)?f?', Number.Float),
-            (r'[+-]?\d+\.\d*([eE][-+]?\d+)?f?', Number.Float),
-            (r'0[xX][0-9a-fA-F]*', Number.Hex),
-            (r'0[0-7]*', Number.Oct),
-            (r'[1-9][0-9]*', Number.Integer),
+            (r'[;{}(),\[\]]|\.(?!\d)', Punctuation),
+            (r'(?:(?:\d+\.\d*|\.\d+)(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)'
+             r'[hHfFlL]?', Number.Float),
+            (r'0[xX][0-9a-fA-F]*[uUlL]*', Number.Hex),
+            (r'0[0-7]*[uUlL]*', Number.Oct),
+            (r'[1-9][0-9]*[uUlL]*', Number.Integer),
             (r'"', String, 'string'),
             (words((
                 'asm','asm_fragment','break','case','cbuffer','centroid','class',
