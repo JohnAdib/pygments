@@ -243,6 +243,7 @@ Other contributors, listed alphabetically, are:
 * Avery Sterk -- MUMPS lexer
 * James Strachan -- Kotlin lexer
 * Tom Stuart -- Treetop lexer
+* Styx0x6 -- Elasticsearch Query Language (ES|QL) lexer
 * Colin Sullivan -- SuperCollider lexer
 * Ben Swift -- Extempore lexer
 * tatt61880 -- Kuin lexer
