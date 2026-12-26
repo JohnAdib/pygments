@@ -252,6 +252,9 @@ Version 2.22.0
     (#3699)
   * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
     (#3745)
+  * GAP: Recognize integers, floats such as ``1.5``, ``2e3`` and ``1_000.5``,
+    ranges such as ``[1..5]``, and the operators ``->``, ``<>``, ``<=`` and
+    ``>=``; lex ``,`` and ``;`` as punctuation (#2896)
   * G-code: Recognize decimal command numbers such as ``G38.2`` and ``G90.1``
     (#3657)
   * GDScript: Lex the annotations of Godot 4 (``@export``, ``@onready``), the
