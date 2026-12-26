@@ -208,6 +208,7 @@ Version 2.22.0
     (#3591, #3606)
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space (#3194)
+  * BibTeX: Add a ``startinline`` option for field-only snippets (#1805, #3530)
   * Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
     that span several lines
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
