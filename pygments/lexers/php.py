@@ -14,7 +14,8 @@ from pygments.lexer import Lexer, RegexLexer, include, bygroups, default, \
     using, this, words, do_insertions, all_lines_re
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Other, Generic
-from pygments.util import get_bool_opt, get_list_opt, shebang_matches
+from pygments.util import get_bool_opt, get_list_opt, shebang_matches, \
+    heredoc_rule
 
 __all__ = ['ZephirLexer', 'PsyshConsoleLexer', 'PhpLexer']
 
@@ -188,10 +189,8 @@ class PhpLexer(RegexLexer):
         'php': [
             (r'\?>', Comment.Preproc, '#pop'),
             # a heredoc without a terminator extends to the end of the text
-            (r'(<<<)([\'"]?)(' + _ident_nons + r')'
-             r'(?:(\2\n.*?\n[^\S\n]*)(\3)(?!\w|[^\x00-\x7f])(;?)(\n?)|(\2\n.*\Z))',
-             bygroups(String, String, String.Delimiter, String, String.Delimiter,
-                      Punctuation, Text, String)),
+            heredoc_rule('<<<', r'[^\S\n]*', suffix='', name=_ident_nons,
+                         end=r'(?!\w|[^\x00-\x7f])', space=''),
             (r'\s+', Text),
             (r'#\[', Punctuation, 'attribute'),
             # a closing tag ends the comment as well
