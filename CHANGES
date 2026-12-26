@@ -453,6 +453,9 @@ Version 2.22.0
     manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
+  * NSIS: Recognize all compile-time commands of the manual, such as
+    ``!tempfile``, ``!delfile``, ``!assert``, ``!finalize`` and ``!pragma``
+    (#3796)
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
     and the escape sequences ``\o101``, ``\u{1F600}`` (#3691)
   * OCaml, ReasonML: Recognize floats without an exponent and hexadecimal
