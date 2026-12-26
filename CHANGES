@@ -602,6 +602,9 @@ Version 2.22.0
     and add binary literals, all with digit separators (#3446)
   * VB.NET: Lex interpolated strings (``$"... {x} ..."``) with the
     expressions in them as code (#3690)
+  * VB.NET: Recognize floats with an exponent or the suffix ``F``, ``R`` or
+    ``D``, such as ``1.5E3``, ``1E5`` and ``2D``, numbers such as ``.5``, and
+    date literals such as ``#1/2/2020 10:30:00 AM#`` (#3771)
   * Verilog: Recognize sized and based numbers such as ``8'shFF`` and
     ``4'b10xz`` (#3738)
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235)
