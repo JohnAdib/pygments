@@ -199,6 +199,8 @@ Version 2.22.0
   * Bash: Support the arithmetic command ``(( ... ))``, also in
     ``for ((;;))`` (#1068, #3733)
   * Bash: Recognize ``coproc`` as a keyword (#3790)
+  * Bash: Highlight the redirections and pipelines after the delimiter of a
+    here-document, such as ``cat <<EOF >out.txt`` (#326, #3423)
   * Bash, Fish, Tcsh: End a here-document at the line that contains only the
     delimiter, and not at the first occurrence of the delimiter in its body;
     a here-document without delimiter goes to the end of text (#3591, #3606)

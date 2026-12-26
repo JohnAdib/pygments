@@ -80,7 +80,20 @@ class BashLexer(RegexLexer):
              rf'\(\((?={_balanced}\)\))', Keyword, 'arithmetic'),
             (r'[\[\]{}()=]', Operator),
             (r'<<<', Operator),  # here-string
-            # a here-document without its delimiter line extends to the end
+            # A here-document without its delimiter line extends to the end.
+            # The rest of the line after the delimiter is a command line,
+            # unless it has another `<<`, which would be lexed recursively
+            # and again for each line that continues it. The lookahead
+            # rejects a delimiter without a line end in one cheap scan,
+            # instead of trying the groups for each `<<`.
+            (r'(?=<<-\s*[\'"]?\\?\w+\b[^\n]*\n)'
+             r'(<<-\s*([\'"]?)\\?(\w+)\b\2)((?:(?!<<)[^\n\\]|\\[\w\W])*)'
+             r'(\n(?:[\w\W]*?^\t*\3$|[\w\W]*))',
+             bygroups(String, None, None, using(this), String)),
+            (r'(?=<<\s*[\'"]?\\?\w+\b[^\n]*\n)'
+             r'(<<\s*([\'"]?)\\?(\w+)\b\2)((?:(?!<<)[^\n\\]|\\[\w\W])*)'
+             r'(\n(?:[\w\W]*?^\3$|[\w\W]*))',
+             bygroups(String, None, None, using(this), String)),
             (r'<<-\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
              r'(?:[\w\W]*?^\t*\2$|[\w\W]*)', String),
             (r'<<\s*([\'"]?)\\?(\w+)\b\1[^\n]*\n'
