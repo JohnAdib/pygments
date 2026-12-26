@@ -19,7 +19,8 @@ Version 2.22.0
   #3236, reported by ksanjeev284, eGkritsis, kpatsakis, geostergiop, warsang,
   ZainabMehmut and WesR).
 
-- Almost all lexers now lex significantly faster, up to 5 times.  At each
+- **Significant optimization:**
+  Almost all lexers now lex significantly faster, up to 5 times.  At each
   position, they now try only the rules that can match the character there,
   instead of every rule of the state in turn.
 
