@@ -48,6 +48,7 @@ PAYLOADS = {
     'letters and dollar signs': lambda n: 'a$' * (n // 2),
     'dollar signs': lambda n: '$' * n,
     'opening brackets': lambda n: '[' * n,
+    'comment openers': lambda n: '/* ' * (n // 3),
     'closing braces': lambda n: '}' * n,
     'backticks': lambda n: '`' * n,
     'quote and word': lambda n: "'" + 'a' * n,
