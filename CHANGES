@@ -205,6 +205,9 @@ Version 2.22.0
     prompts that follow a ``[...]`` prefix without a space (#3194)
   * Shell sessions: Keep the last line of a session that does not end with a
     newline, which was lost with ``ensurenl=False`` (#3592, #3601)
+  * Shell sessions: Recognize a virtualenv prefix, such as ``(venv)``, only
+    before a prompt, so that output that starts with parentheses, as in
+    ``(cached) result``, stays output (#3564)
   * Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
     that span several lines
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
