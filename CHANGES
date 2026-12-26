@@ -436,6 +436,8 @@ Version 2.22.0
   * RPM Spec: Highlight ``%autosetup``, ``%autopatch`` and ``%patch`` without a
     number, and highlight a macro such as ``%doc`` or ``%dir`` only as a whole
     word (#3498)
+  * RPM Spec: Highlight the sections ``%conf`` and ``%generate_buildrequires``
+    (#2853, #2854)
   * RPM Spec: Highlight the conditionals ``%elif``, ``%elifarch``, ``%elifos``,
     ``%ifos`` and ``%ifnos``, also in ``%description`` and ``%changelog``, and
     only at the start of a line and as whole words (#3489)
