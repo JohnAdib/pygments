@@ -540,6 +540,8 @@ Version 2.22.0
     the LaTeX ``\PY{...}`` argument) (#3590)
   * R console: Keep a prompt line without any code, such as a lone ``>``, in
     its place before the output that follows it (#3460)
+  * REBOL, Red: Support parentheses in quoted file literals, such as
+    ``%"Photos (2026)/a (1).jpg"``, and in comment blocks (#3520)
   * Registry: Lex a ``hex:`` or ``hex(n):`` value that continues on the next
     line after a ``\`` as one value (#3486)
   * Rexx: Recognize hex or binary strings such as ``'0A'x`` or
