@@ -107,6 +107,8 @@ Version 2.22.0
     ANSI name converted to its RGB value (#3639, #3640, #3646, #3665)
   * LaTeX: With ``texcomments``, escape LaTeX special characters in
     preprocessor directives, file names and shebang lines (#1209, #3731)
+  * LaTeX: Use the monospaced font, ``\texttt``, for the ``mono`` style
+    (#1115, #3780)
   * HTML: Put an empty ``<span></span>`` at the start of the line number
     column in table layout, like the source column, so that HTML parsers do
     not collapse a leading blank line (#1168, #3719)
