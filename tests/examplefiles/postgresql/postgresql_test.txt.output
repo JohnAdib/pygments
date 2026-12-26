@@ -26,7 +26,7 @@
 '\n    '      Text.Whitespace
 'RETURN'      Keyword
 ' '           Text.Whitespace
-'42'          Literal.Number.Float
+'42'          Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
@@ -263,7 +263,7 @@
 '\n    '      Text.Whitespace
 'return'      Keyword
 ' '           Text.Whitespace
-'42'          Literal.Number.Float
+'42'          Literal.Number.Integer
 ';'           Punctuation
 '\n'          Text.Whitespace
 
