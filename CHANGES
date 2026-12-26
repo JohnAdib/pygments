@@ -211,6 +211,9 @@ Version 2.22.0
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C#: Recognize the ``u8`` suffix of UTF-8 string literals, such as
     ``"hello"u8`` (#3767)
+  * C#: Lex the expressions in the holes of interpolated strings, such as
+    ``$"{x:F2}"`` and ``$@"..."``, and the ``$``, braces and format specifier
+    as separate tokens (#3643, #3644)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
