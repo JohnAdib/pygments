@@ -14,7 +14,7 @@ from pygments.lexer import RegexLexer, ExtendedRegexLexer, include, bygroups, \
     using, this, default, words
 from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
     Number, Punctuation, Whitespace
-from pygments.util import shebang_matches
+from pygments.util import shebang_matches, heredoc_rule
 
 __all__ = ['PerlLexer', 'Perl6Lexer']
 
@@ -111,14 +111,11 @@ class PerlLexer(RegexLexer):
              Name.Builtin),
             (r'((__(DATA|DIE|WARN)__)|(STD(IN|OUT|ERR)))\b', Name.Builtin.Pseudo),
             # a here-document without its delimiter line extends to the end
-            (r'(<<)([\'"]?)([a-zA-Z_]\w*)(?:(\2;?\n.*?\n)(\3)(\n)|(\2;?\n.*))',
-             bygroups(String, String, String.Delimiter, String, String.Delimiter,
-                      Whitespace, String)),
+            heredoc_rule('<<', suffix=';?', suffix_action=Punctuation,
+                         name=r'[a-zA-Z_]\w*', end=r'(?=\n)', space=''),
             # the end of an indented here-document can be indented, too
-            (r'(<<~)([\'"]?)([a-zA-Z_]\w*)'
-             r'(?:(\2;?\n)(.*?^)([ \t]*)(\3)(\n)|(\2;?\n.*))',
-             bygroups(String, String, String.Delimiter, String, String,
-                      Whitespace, String.Delimiter, Whitespace, String)),
+            heredoc_rule('<<~', r'[ \t]*', suffix=';?', suffix_action=Punctuation,
+                         name=r'[a-zA-Z_]\w*', end=r'(?=\n)', space=''),
             (r'__END__', Comment.Preproc, 'end-part'),
             (r'[$@%](\^[A-Z\[\\\]^_?]|\{\^[A-Z]\w*\})', Name.Variable.Global),
             (r'(@[-+]|%[-+!])(?=\s*[;,)}\]])', Name.Variable.Global),
