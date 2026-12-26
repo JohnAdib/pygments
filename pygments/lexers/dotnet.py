@@ -456,6 +456,9 @@ class VbNetLexer(RegexLexer):
              r'#ExternalSource.*?\n|#End\s+ExternalSource|'
              r'#Region.*?\n|#End\s+Region|#ExternalChecksum',
              Comment.Preproc),
+            (r'#[ \t]*\d[\d/: \t-]*(?:[AP]M[ \t]*)?#', Literal.Date),
+            (rf'(?:(?:{digits})?\.{digits}(?:E[+-]?{digits})?|'
+             rf'{digits}E[+-]?{digits})[FRD]?', Number.Float),
             (r'[(){}!#,.:?]', Punctuation),
             (r'(Option)(\s+)(Strict|Explicit|Compare)(\s+)'
              r'(On|Off|Binary|Text)',
@@ -506,9 +509,8 @@ class VbNetLexer(RegexLexer):
             (r'[^\W\d]\w*(?=[ \t]*\([ \t]*[^\W\d]\w*[ \t]*:=)',
              Name.Function.Call),
             (uni_name + '[%&@!#$]?', Name),
-            ('#.*?#', Literal.Date),
-            (rf'({digits}\.(?:{digits})?|\.{digits})(F[+-]?[0-9]+)?', Number.Float),
-            (rf'{digits}([SILDFR]|US|UI|UL)?', Number.Integer),
+            (rf'{digits}[FRD]\b', Number.Float),
+            (rf'{digits}([SIL]|US|UI|UL)?', Number.Integer),
         ],
         'string': [
             (r'""', String),
