@@ -692,6 +692,9 @@ Version 2.22.0
   * Dart, C#, CSS, D, Go, Java, JavaScript, Prolog, Verilog and many other
     lexers: Fix quadratic running time on many unclosed ``/*``; such a comment
     runs to the end of the text (#3739)
+  * Liquid: Fix quadratic running time on a tag with a long word or many
+    commas, such as ``{% x aaa...``; a parameter name starts after a blank or
+    a comma, and ends at the next one
 
 - Other fixed bugs:
 

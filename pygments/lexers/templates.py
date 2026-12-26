@@ -2088,8 +2088,9 @@ class LiquidLexer(RegexLexer):
         # states for unknown markup
         'param-markup': [
             include('whitespace'),
-            # params with colons or equals
-            (r'([^\s=:]+)(\s*)([=:])',
+            # params with colons or equals; the name starts after a blank or a
+            # comma, so that it is not looked for again in a word that has none
+            (r'(?<![^\s,])([^\s=:,]+)(\s*)([=:])',
              bygroups(Name.Attribute, Whitespace, Operator)),
             # explicit variables
             (r'(\{\{)(\s*)([^\s}])(\s*)(\}\})',
