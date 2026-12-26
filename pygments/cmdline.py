@@ -430,7 +430,7 @@ def main_inner(parser, argns):
     for f_str in argns.F or []:
         try:
             lexer.add_filter(_get_filter(f_str, allow_custom))
-        except ClassNotFound as err:
+        except (ClassNotFound, OptionError) as err:
             print('Error:', err, file=sys.stderr)
             return 1
 
