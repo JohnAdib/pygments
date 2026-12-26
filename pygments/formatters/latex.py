@@ -319,7 +319,7 @@ class LatexFormatter(Formatter):
             if ndef.sans:
                 cmndef += r'\let\$$@ff=\textsf'
             if ndef.mono:
-                cmndef += r'\let\$$@ff=\textsf'
+                cmndef += r'\let\$$@ff=\texttt'
             if ndef.color:
                 cmndef += (rf'\def\$$@tc##1{{\textcolor[rgb]{{{rgbcolor(ndef.color)}}}{{##1}}}}')
             if ndef.border:

@@ -7,6 +7,9 @@ Version 2.22.0
 --------------
 (not released yet)
 
+- LatexFormatter: Use the monospaced font family for ``mono`` instead of
+  the sans-serif family (#1115, reported by jfbu).
+
 - Add the ``emacs-dark`` style (#2922, by Štěpán Němec).
 
 - **Potential breakage:**
