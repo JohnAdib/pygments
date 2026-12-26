@@ -183,6 +183,9 @@ _all_units = _angle_units + _frequency_units + _length_units + \
 _escape = (r'\\(?:(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{1,5}(?![0-9a-fA-F]))\s?'
            r'|[^\n0-9a-fA-F])')
 _ident_char = rf'(?:[\w-]|{_escape})'
+# The same, for the lexers that ignore the case.
+_ident_char_i = (r'(?:[\w-]|\\(?:(?:[0-9a-f]{6}|[0-9a-f]{1,5}(?![0-9a-f]))\s?'
+                 r'|[^\n0-9a-f]))')
 
 
 class CssLexer(RegexLexer):
@@ -412,7 +415,7 @@ common_sass_tokens = {
         (r'\.', Punctuation, 'class'),
         (r'#\{', String.Interpol, 'interpolation'),
         (r'#', Punctuation, 'id'),
-        (rf'{_ident_char}+', Name.Tag),
+        (rf'{_ident_char_i}+', Name.Tag),
         (r'\$[\w-]+', Name.Variable),
         (r'&', Keyword),
         (r'[~^*!&\[\]()<>|+=@:;,./?-]', Operator),
@@ -439,19 +442,19 @@ common_sass_tokens = {
     ],
 
     'pseudo-class': [
-        (rf'{_ident_char}+', Name.Decorator),
+        (rf'{_ident_char_i}+', Name.Decorator),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'class': [
-        (rf'{_ident_char}+', Name.Class.Ref),
+        (rf'{_ident_char_i}+', Name.Class.Ref),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
 
     'id': [
-        (rf'{_ident_char}+', Name.Attribute),
+        (rf'{_ident_char_i}+', Name.Attribute),
         (r'#\{', String.Interpol, 'interpolation'),
         default('#pop'),
     ],
