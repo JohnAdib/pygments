@@ -409,6 +409,8 @@ Version 2.22.0
     (``$a=<<<EOT``), end a single-line comment at ``?>``
   * PHP: Lex binary numbers such as ``0b101``, octal numbers with the ``0o``
     prefix, and numbers with ``_`` separators such as ``1_000`` and ``0x1F_FF``
+  * PHP: Support the escapes ``\u{...}``, ``\e``, ``\v`` and ``\f`` in strings,
+    and floats that start with a dot, such as ``.5`` (#3778)
   * PostgreSQL, psql, PL/pgSQL: Lex backslash escapes in ``E'...'`` strings
     (#3706)
   * PostgreSQL, psql, PL/pgSQL: Fix the token positions in function and ``DO``
