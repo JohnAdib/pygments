@@ -400,14 +400,14 @@ Version 2.22.0
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
   * Markdown: Support fenced code blocks with four or more backticks, and with
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
+  * Mathematica: Recognize numbers with a base, a precision or an exponent,
+    such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
+    or on more than one line, and nested comments (#3784)
   * MATLAB: Recognize an indented ``function`` or ``properties`` after a blank
     line, and lex ``properties(obj)`` as a call (#3656)
   * MATLAB, Octave: Recognize hexadecimal and binary numbers such as ``0xFF``
     and ``0b101``, imaginary numbers such as ``2i`` and ``1.5j``, and in
     Octave, double-quoted strings with an escaped quote (#3772)
-  * Mathematica: Recognize numbers with a base, a precision or an exponent,
-    such as ``16^^FF``, ``1.5`20`` and ``1.5*^3``, strings with escaped quotes
-    or on more than one line, and nested comments (#3784)
   * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
     strings and a plain ``}`` in pragmas, and the number suffixes of the
     manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
