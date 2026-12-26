@@ -224,6 +224,12 @@ def test_raw_token_lexer_last_line_without_newline():
     assert [(t, v) for _, t, v in tokens] == [(Name, 'a'), (Text, 'b')]
 
 
+def test_pony_comment_without_newline():
+    text = '// \\nodoc\\'
+    tokens = list(lexers.PonyLexer(ensurenl=False).get_tokens(text))
+    assert tokens == [(Token.Comment.Single, text)]
+
+
 @pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':
