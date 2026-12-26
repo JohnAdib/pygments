@@ -551,6 +551,7 @@ Version 2.22.0
     and ``#\λ`` (#3744)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value (#1028, #3671)
+  * Shen: Fix input that ends inside a declaration, such as ``(define`` (#3793)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
   * SQL: Recognize the MIME type ``application/sql`` (#3603)
