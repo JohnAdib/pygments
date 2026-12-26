@@ -111,6 +111,9 @@ Version 2.22.0
   * HTML: Escape the style attributes of the ``noclasses`` output, so that a
     quote in a style color cannot end the attribute (#3548)
   * RTF: Look up the style of each token type only once
+  * Terminal, Terminal256, IRC and Groff: Restart line numbers at 1 when a
+    formatter instance is reused for another ``format()`` call, instead of
+    continuing from the previous output
 
 - Updated filters:
 
