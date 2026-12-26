@@ -651,6 +651,8 @@ Version 2.22.0
     comment that starts with a token that begins with ``(`` (#2901, #3385)
   * Vala: Recognize identifiers with an ``@`` prefix, such as ``@class``
     (#2859, #2862)
+  * Vala: Recognize regular expression literals, such as ``/^a@b$/i``
+    (#2860, #3497)
   * VB.NET: Support decimal literals with digit separators (``1_000_000L``,
     ``1_234.56``) (#3653)
   * VB.NET: Recognize hexadecimal and octal literals (``&HFF``, ``&O77``)
