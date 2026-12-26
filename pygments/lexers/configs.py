@@ -51,8 +51,15 @@ class IniLexer(RegexLexer):
         'root': [
             (r'\s+', Whitespace),
             (r'[;#].*', Comment.Single),
+            # a quoted string on a line of its own, such as an item of a list
+            (r'''("[^"\n]*"|'[^'\n]*')(,?)([ \t]*)([;#].*)?$''',
+             bygroups(String, String, Whitespace, Comment.Single)),
             (r'(\[.*?\])([ \t]*)$', bygroups(Keyword, Whitespace)),
-            (rf'''{_key}([ \t]*)([=:])([ \t]*)(["'])''',
+            # a quoted key can have a delimiter inside
+            (r'''("[^"\n]*"|'[^'\n]*')([ \t]*)([=:])([ \t]*)(["'])''',
+             bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
+             "quoted_value"),
+            (rf'''(?!["']){_key}([ \t]*)([=:])([ \t]*)(["'])''',
              bygroups(Name.Attribute, Whitespace, Operator, Whitespace, String),
              "quoted_value"),
             (rf'{_first_key}([ \t]*)([=:])([ \t]*)((?:[^;#\n \t][^;#\n]*)?)(\\)(\s+)',
