@@ -113,6 +113,10 @@ Version 2.22.0
   * HTML: Escape the style attributes of the ``noclasses`` output, so that a
     quote in a style color cannot end the attribute (#3548)
   * RTF: Look up the style of each token type only once
+  * Terminal, Terminal256, IRC, Groff, Image: Give the same output when a
+    formatter instance is used for another ``format()`` call, with the line
+    numbers starting at 1 and without the text of the previous call
+    (#3714, #3715, #3391, #3369, #3392, #3578)
 
 - Updated filters:
 
@@ -176,6 +180,8 @@ Version 2.22.0
   * Bash: Highlight history expansion (``!!`` etc) as interpolation (#2721)
   * Bash: Guess the lexer for a zsh completion script, which starts with a
     ``#compdef`` line (#1792, #3488)
+  * Bash: Support the arithmetic command ``(( ... ))``, also in
+    ``for ((;;))`` (#1068, #3733)
   * Bash, Fish, Tcsh: End a here-document at the line that contains only the
     delimiter, and not at the first occurrence of the delimiter in its body;
     a here-document without delimiter goes to the end of text (#3591, #3606)
@@ -192,6 +198,8 @@ Version 2.22.0
     ``1.0f16`` and ``1.5bf16`` (#3751)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
+  * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
+    ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
     ``88-Switch-Is-Good``, as a name, in fixed and free format (#1926, #3513)
   * Crystal, Terraform: Don't duplicate the body of an unterminated heredoc;
@@ -236,6 +244,8 @@ Version 2.22.0
     and triple-quoted strings (#3722)
   * Erlang: Recognize quoted atoms with escaped quotes, such as ``'don\'t'``,
     and numbers with underscores, such as ``1_000`` (#3746)
+  * Erlang: Support ``maybe`` expressions (``maybe``, ``else``, ``?=``) and
+    the generators ``&&``, ``<:-`` and ``<:=`` (#3762)
   * F#: Recognize hexadecimal, octal and binary literals such as ``0xFF``
     (#3699)
   * F#: Recognize Unicode escapes in character literals, such as ``'\u0041'``
@@ -268,6 +278,7 @@ Version 2.22.0
     only the first one (#2506, #3394)
   * Haskell: Recognize character literals with longer escapes, such as
     ``'\DEL'``, ``'\^A'`` and ``'\x1F'`` (#3742)
+  * Haskell: Support the ``\^\`` escape in strings (#3763)
   * HTML: Fix a ``<`` or ``&`` that is plain text being lexed as an error
   * HTTP: Look up the lexer of the body by the content type regardless of its
     case, such as ``Application/JSON``, as media types are case-insensitive
@@ -335,10 +346,16 @@ Version 2.22.0
   * Mako: Add ``*.mako`` as a file name pattern (#1047, #3400)
   * Markdown: Support fenced code blocks with four or more backticks, and with
     languages such as ``c++``, ``vb.net`` or ``{note}`` (#3749, #3743)
+  * Nim: Support triple-quoted strings after an identifier (``fmt"""..."""``),
+    strings and a plain ``}`` in pragmas, and the number suffixes of the
+    manual and user-defined ones, such as ``255'u8`` and ``12'big`` (#2875)
   * Nit: Lex strings with lexer states; lex the operators ``&``, ``|``,
     ``^`` and ``~``
   * OCaml: Lex quoted strings (``{|...|}``, ``{id|...|id}``, ``{%ext|...|}``),
     and the escape sequences ``\o101``, ``\u{1F600}`` (#3691)
+  * OCaml, ReasonML: Recognize floats without an exponent and hexadecimal
+    floats, such as ``1.5`` and ``0x1.8p3``, and the number suffixes ``l``,
+    ``L`` and ``n`` (#3759)
   * Org Mode: Lex a target such as ``<<target>>`` as a target
   * Org Mode: End a link at the first closing brackets, and not at those of a
     later link
@@ -367,6 +384,8 @@ Version 2.22.0
     of a line (#3461)
   * PowerShell: Support the ``local:`` and ``using:`` scope modifiers in
     variables, such as ``$using:name`` (#3572)
+  * PowerShell: Highlight numbers, with type suffixes and multipliers, such as
+    ``1.5``, ``0xFF``, ``0b101``, ``100l`` and ``10MB`` (#3760)
   * Prolog: Lex the dot after an integer as the end of the clause and not as
     part of the number, and lex escaped quotes in quoted atoms, escapes in
     character codes such as ``0'\n``, backquoted strings and digit groups;
@@ -437,6 +456,8 @@ Version 2.22.0
   * Sass, SCSS: Lex interpolation (``#{...}``) after a selector part or in a
     property name as interpolation (#957, #3630)
   * Sass, SCSS: Recognize a decimal number such as ``1.5rem`` (#3718)
+  * Scala: Recognize numbers with underscores (``1_000``), binary literals
+    (``0b1010``) and the ``L`` suffix of hexadecimal ones (#3761)
   * scdoc: Guess scdoc only for a text that starts with the mandatory header of
     a document, and not for any text that has a ``_`` or a ``*`` in it
     (#2855, #3409)
@@ -471,6 +492,8 @@ Version 2.22.0
     names, and ``-`` as an operator (#3568)
   * ThingsDB: Support ThingsDB 1.14.2: the constants ``WPO``, ``HID`` and
     ``IDX`` and new functions such as ``uuid()`` and ``render()`` (#3554)
+  * TNT: Keep the rule of the last line of a text, such as ``premise`` in
+    ``a=a premise``, and the text before a line number that ends it (#3757)
   * TOML: Keep up to two quotes before the closing delimiter of a multiline
     string inside the string, so that a following comment or key is no longer
     swallowed (#3633)
@@ -616,6 +639,8 @@ Version 2.22.0
     six hexadecimal digits groff accepts, instead of eight (#3291)
   * pygmentize: Allow external formatters (``-x``) when generating style
     definitions with ``-S`` (#1769, #3509)
+  * pygmentize: Allow styles and filters from a file (``-x``), and add
+    ``load_style_from_file()`` and ``load_filter_from_file()`` (#2906)
   * RTF formatter: Fix a ``KeyError`` for token types that the style does not
     know, such as ``Token.Pitch`` in the LilyPond lexer (#3662, #3663)
   * RTF formatter: Close the highlighted last line of a text without a final

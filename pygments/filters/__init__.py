@@ -15,7 +15,7 @@ from pygments.token import String, Comment, Keyword, Name, Error, Whitespace, \
     string_to_tokentype
 from pygments.filter import Filter
 from pygments.util import get_list_opt, get_int_opt, get_bool_opt, \
-    get_choice_opt, ClassNotFound, OptionError
+    get_choice_opt, ClassNotFound, OptionError, load_class_from_file
 from pygments.plugin import find_plugin_filters
 
 
@@ -40,6 +40,24 @@ def get_filter_by_name(filtername, **options):
         return cls(**options)
     else:
         raise ClassNotFound(f'filter {filtername!r} not found')
+
+
+def load_filter_from_file(filename, filtername="CustomFilter", **options):
+    """Load a filter from a file.
+
+    This method expects a file located relative to the current working
+    directory, which contains a class named CustomFilter. By default,
+    it expects the Filter to be named CustomFilter; you can specify your
+    own class name as the second argument to this function.
+
+    Users should be very careful with the input, because this method
+    is equivalent to running eval on the input file.
+
+    Raises ClassNotFound if there are any problems importing the Filter.
+
+    .. versionadded:: 2.22
+    """
+    return load_class_from_file(filename, filtername, 'filter', options)
 
 
 def get_all_filters():

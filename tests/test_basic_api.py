@@ -376,6 +376,26 @@ def test_formatter_public_api(cls):
         inst.format(ts, bytes_out)
 
 
+@pytest.mark.parametrize('cls', [getattr(formatters, name)
+                                 for name in formatters.FORMATTERS])
+@pytest.mark.parametrize('options', [
+    {}, {'linenos': True}, {'linenos': True, 'wrap': 10}])
+def test_formatter_reuse(cls, options):
+    # a formatter that has formatted another text gives the same output as a
+    # new one, also if that text did not end with a newline
+    before = list(lexers.PythonLexer(ensurenl=False).get_tokens(
+        'x = [1,\n     2]\nprint("a long line to wrap")'))
+    tokens = list(lexers.PythonLexer().get_tokens('def f():\n    pass\n'))
+    try:
+        reused = cls(**options)
+        expected = format(tokens, cls(**options))
+    except (ImportError, FontNotFound) as e:
+        pytest.skip(str(e))
+
+    format(before, reused)
+    assert format(tokens, reused) == expected
+
+
 def test_formatter_encodings():
     from pygments.formatters import HtmlFormatter
 

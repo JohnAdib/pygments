@@ -17,7 +17,8 @@ from os.path import basename
 from pygments.lexers._mapping import LEXERS
 from pygments.modeline import get_filetype_from_buffer
 from pygments.plugin import find_plugin_lexers
-from pygments.util import ClassNotFound, decode_text, guess_decode
+from pygments.util import ClassNotFound, decode_text, guess_decode, \
+    load_class_from_file
 
 COMPAT = {
     'Python3Lexer': 'PythonLexer',
@@ -162,23 +163,7 @@ def load_lexer_from_file(filename, lexername="CustomLexer", **options):
 
     .. versionadded:: 2.2
     """
-    try:
-        # This empty dict will contain the namespace for the exec'd file
-        custom_namespace = {}
-        with open(filename, 'rb') as f:
-            exec(f.read(), custom_namespace)
-        # Retrieve the class `lexername` from that namespace
-        if lexername not in custom_namespace:
-            raise ClassNotFound(f'no valid {lexername} class found in {filename}')
-        lexer_class = custom_namespace[lexername]
-        # And finally instantiate it with the options
-        return lexer_class(**options)
-    except OSError as err:
-        raise ClassNotFound(f'cannot read {filename}: {err}')
-    except ClassNotFound:
-        raise
-    except Exception as err:
-        raise ClassNotFound(f'error when loading custom lexer: {err}')
+    return load_class_from_file(filename, lexername, 'lexer', options)
 
 
 def find_lexer_class_for_filename(_fn, code=None):
