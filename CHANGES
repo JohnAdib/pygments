@@ -219,6 +219,8 @@ Version 2.22.0
     ``1.0f16`` and ``1.5bf16`` (#3751)
   * C, C++: Continue a comment or a preprocessor line at a backslash that is
     followed by blanks and a newline, as compilers do (#2258, #3130)
+  * C, C++: Recognize hexadecimal floats without digits after the point, such
+    as ``0x1.p3`` (#3368)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
   * C++: Recognize the method after a constructor with a body, and the
