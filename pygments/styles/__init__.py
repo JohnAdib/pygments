@@ -9,7 +9,7 @@
 """
 
 from pygments.plugin import find_plugin_styles
-from pygments.util import ClassNotFound
+from pygments.util import ClassNotFound, load_class_from_file
 from pygments.styles._mapping import STYLES
 
 #: A dictionary of built-in styles, mapping style names to
@@ -67,21 +67,7 @@ def load_style_from_file(filename, stylename="CustomStyle"):
 
     .. versionadded:: 2.22
     """
-    try:
-        # This empty dict will contain the namespace for the exec'd file
-        custom_namespace = {}
-        with open(filename, 'rb') as f:
-            exec(f.read(), custom_namespace)
-        # Retrieve the class `stylename` from that namespace
-        if stylename not in custom_namespace:
-            raise ClassNotFound(f'no valid {stylename} class found in {filename}')
-        return custom_namespace[stylename]
-    except OSError as err:
-        raise ClassNotFound(f'cannot read {filename}: {err}')
-    except ClassNotFound:
-        raise
-    except Exception as err:
-        raise ClassNotFound(f'error when loading custom style: {err}')
+    return load_class_from_file(filename, stylename, 'style')
 
 
 def get_all_styles():

@@ -15,7 +15,7 @@ from pygments.token import String, Comment, Keyword, Name, Error, Whitespace, \
     string_to_tokentype
 from pygments.filter import Filter
 from pygments.util import get_list_opt, get_int_opt, get_bool_opt, \
-    get_choice_opt, ClassNotFound, OptionError
+    get_choice_opt, ClassNotFound, OptionError, load_class_from_file
 from pygments.plugin import find_plugin_filters
 
 
@@ -57,23 +57,7 @@ def load_filter_from_file(filename, filtername="CustomFilter", **options):
 
     .. versionadded:: 2.22
     """
-    try:
-        # This empty dict will contain the namespace for the exec'd file
-        custom_namespace = {}
-        with open(filename, 'rb') as f:
-            exec(f.read(), custom_namespace)
-        # Retrieve the class `filtername` from that namespace
-        if filtername not in custom_namespace:
-            raise ClassNotFound(f'no valid {filtername} class found in {filename}')
-        filter_class = custom_namespace[filtername]
-        # And finally instantiate it with the options
-        return filter_class(**options)
-    except OSError as err:
-        raise ClassNotFound(f'cannot read {filename}: {err}')
-    except ClassNotFound:
-        raise
-    except Exception as err:
-        raise ClassNotFound(f'error when loading custom filter: {err}')
+    return load_class_from_file(filename, filtername, 'filter', options)
 
 
 def get_all_filters():

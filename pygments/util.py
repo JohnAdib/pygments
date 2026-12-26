@@ -286,6 +286,38 @@ class Future:
         raise NotImplementedError
 
 
+def load_class_from_file(filename, classname, kind, options=None):
+    """Run the file *filename* and return the class *classname* from it.
+
+    This is what ``load_lexer_from_file()`` and the functions for formatters,
+    styles and filters do; *kind* is the name of the sort of class for the
+    error messages.  If *options* is a dict, an instance of the class is
+    created with it and returned.
+
+    Raises :exc:`ClassNotFound` if there are any problems with the file or
+    the class.
+    """
+    try:
+        # This empty dict will contain the namespace for the exec'd file
+        custom_namespace = {}
+        with open(filename, 'rb') as f:
+            exec(f.read(), custom_namespace)
+        # Retrieve the class `classname` from that namespace
+        if classname not in custom_namespace:
+            raise ClassNotFound(f'no valid {classname} class found in {filename}')
+        cls = custom_namespace[classname]
+        if options is None:
+            return cls
+        # And finally instantiate it with the options
+        return cls(**options)
+    except OSError as err:
+        raise ClassNotFound(f'cannot read {filename}: {err}')
+    except ClassNotFound:
+        raise
+    except Exception as err:
+        raise ClassNotFound(f'error when loading custom {kind}: {err}')
+
+
 def guess_decode(text):
     """Decode *text* with guessed encoding.
 
