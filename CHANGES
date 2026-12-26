@@ -7,8 +7,6 @@ Version 2.22.0
 --------------
 (not released yet)
 
-- Add the ``emacs-dark`` style (#2922, by Štěpán Němec).
-
 - **Potential breakage:**
   HtmlFormatter, SvgFormatter: HTML-escape all string options that are put
   into the output (``title``, ``classprefix``, ``prestyles``, ``cssfile``,
@@ -58,6 +56,7 @@ Version 2.22.0
 
 - New/updated styles:
 
+  * Emacs dark (#2922, by Štěpán Němec)
   * Everforest dark and light (#2797)
   * No Clown Fiesta (#2948)
   * Srcery (#2761, #3670)
@@ -203,11 +202,6 @@ Version 2.22.0
     a here-document without delimiter goes to the end of text (#3591, #3606)
   * Bash Session: Recognize BusyBox path prompts (``/var/log # ls``) and
     prompts that follow a ``[...]`` prefix without a space (#3194)
-  * Shell sessions: Keep the last line of a session that does not end with a
-    newline, which was lost with ``ensurenl=False`` (#3592, #3601)
-  * Shell sessions: Recognize a virtualenv prefix, such as ``(venv)``, only
-    before a prompt, so that output that starts with parentheses, as in
-    ``(cached) result``, stays output (#3564)
   * Boa, HSAIL, Minecraft schema, Sieve, Slash, X++: Support block comments
     that span several lines
   * C, C++: A comment in a function parameter list, such as ``// )``, no longer
@@ -534,14 +528,14 @@ Version 2.22.0
     (#1855, #3721)
   * Python traceback: Recognize exception names with non-ASCII letters, such
     as ``Échec``, in a line without a message (#3553)
-  * RawTokenLexer: Reject token names that are not identifiers, since the
-    formatters copy them unescaped into their output (HTML class attributes,
-    the LaTeX ``\PY{...}`` argument) (#3590)
   * R: Recognize raw strings, such as ``r"(C:\new)"`` (#3741)
   * R: Support the short function syntax ``\(x)``, and hexadecimal floats such
     as ``0x1.8p3`` and ``0x1p-3`` (#3776)
   * R: Recognize hexadecimal floats without a digit before the point, such as
     ``0x.8p1`` (#3791)
+  * RawTokenLexer: Reject token names that are not identifiers, since the
+    formatters copy them unescaped into their output (HTML class attributes,
+    the LaTeX ``\PY{...}`` argument) (#3590)
   * R console: Keep a prompt line without any code, such as a lone ``>``, in
     its place before the output that follows it (#3460)
   * Registry: Lex a ``hex:`` or ``hex(n):`` value that continues on the next
@@ -585,6 +579,11 @@ Version 2.22.0
     and ``#\λ`` (#3744)
   * SCSS: Lex a declaration such as ``color: #000000`` as a property and
     its value (#1028, #3671)
+  * Shell sessions: Keep the last line of a session that does not end with a
+    newline, which was lost with ``ensurenl=False`` (#3592, #3601)
+  * Shell sessions: Recognize a virtualenv prefix, such as ``(venv)``, only
+    before a prompt, so that output that starts with parentheses, as in
+    ``(cached) result``, stays output (#3564)
   * Shen: Fix input that ends inside a declaration, such as ``(define`` (#3793)
   * SPARQL, Turtle, ShExC: End a triple-quoted string at its closing quotes,
     and not at the end of the text (#1108, #3481)
