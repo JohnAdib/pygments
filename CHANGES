@@ -446,6 +446,9 @@ Version 2.22.0
     of the class
   * Perl: Lex the modulus operators ``%`` and ``%=`` as operators and not as the
     sigil of a hash, and recognize all special variables such as ``$^V``
+  * Perl: Support escaped delimiters in quote-like operators, such as
+    ``q(a \) b)`` and ``q/a\/b/``, and indented here-documents (``<<~EOT``)
+    (#3764)
   * PHP: Recognize comments and heredocs right after an operator
     (``$a=<<<EOT``), end a single-line comment at ``?>``
   * PHP: Lex binary numbers such as ``0b101``, octal numbers with the ``0o``
@@ -749,6 +752,8 @@ Version 2.22.0
   * Liquid: Fix quadratic running time on a tag with a long word or many
     commas, such as ``{% x aaa...``; a parameter name starts after a blank or
     a comma, and ends at the next one
+  * Perl: Fix quadratic running time on many ``<<`` here-documents without
+    a delimiter line; such a here-document runs to the end of the text
 
 - Other fixed bugs:
 
