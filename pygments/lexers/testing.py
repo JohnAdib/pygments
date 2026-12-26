@@ -72,7 +72,7 @@ class GherkinLexer(RegexLexer):
             (r"\s|.", Text),
         ],
         'examples_table_header': [
-            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+            (blank_run_start + '(' + blank + r'*)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop:2"),
             include('comments'),
             (blank_run_start + '(' + blank + r'*)(\|)',
@@ -128,7 +128,7 @@ class GherkinLexer(RegexLexer):
             (r'\s|.', Text),
         ],
         'table_content': [
-            (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
+            (blank_run_start + '(' + blank + r'*)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop"),
             include('comments'),
             (r"\\\|", String),
