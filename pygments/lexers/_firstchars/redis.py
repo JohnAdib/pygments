@@ -12,6 +12,7 @@ DATA = {
     '376d690360a5d32e': 'AEGILMPUWXZZaegilmpuwxzz\U0010ffff\U0010ffff',
     '3ad1a5fb951bfb2a': '09\U0010ffff\U0010ffff',
     '3db3d771739466da': None,
+    '52a644ae41ce5cb6': 'SSss\U0010ffff\U0010ffff',
     '5552f3136d5744d0': '$$*+-->>@@',
     '5e5431c4767c0bfe': '\\\\',
     '5fe915f56fec364c': None,

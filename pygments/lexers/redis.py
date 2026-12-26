@@ -36,11 +36,12 @@ _PLAIN_SUBCOMMAND_PARENTS = [c for c in SUBCOMMAND_PARENTS
                              if c not in KEY_SUBCOMMAND_PARENTS]
 
 
-def _command_rules(push, args_only):
+def _command_rules(push, args_only, set_args):
     def sub(parents, state):
         return (r'(' + '|'.join(parents) + r')([^\S\n]+)([a-z][\w-]*)' + _END,
                 bygroups(Keyword, Whitespace, Keyword), state)
     return [
+        (r'SET' + _END, Keyword, set_args),
         # Commands taking a sub-command, e.g. "CONFIG GET maxmemory"
         sub(KEY_SUBCOMMAND_PARENTS, push),
         sub(_PLAIN_SUBCOMMAND_PARENTS, args_only),
@@ -76,7 +77,7 @@ class RedisLexer(RegexLexer):
             (r'^(' + _PROMPT + r')([^\S\n]*)',
              bygroups(Generic.Prompt, Whitespace)),
             include('replies'),
-            *_command_rules(('args', 'key'), 'args'),
+            *_command_rules(('args', 'key'), 'args', ('args', 'set-value', 'set-key')),
             default('args'),
         ],
         # redis-cli session: only the text after a prompt is a command.
@@ -85,10 +86,11 @@ class RedisLexer(RegexLexer):
             (r'^(' + _PROMPT + r')([^\S\n]*)',
              bygroups(Generic.Prompt, Whitespace), 'command'),
             include('replies'),
-            default('args'),
+            default('reply-args'),
         ],
         'command': [
-            *_command_rules(('#pop', 'args', 'key'), ('#pop', 'args')),
+            *_command_rules(('#pop', 'args', 'key'), ('#pop', 'args'),
+                            ('#pop', 'args', 'set-value', 'set-key')),
             default(('#pop', 'args')),
         ],
         'common': [
@@ -125,13 +127,34 @@ class RedisLexer(RegexLexer):
             (r'\n', Whitespace, '#pop:2'),
             (r'"', String.Double, ('#pop', 'double-string')),
             (r"'", String.Single, ('#pop', 'single-string')),
-            (_NUMBER + _END, Number, '#pop'),
             (r'\S+', Name.Variable, '#pop'),
+        ],
+        'set-key': [
+            (r'\n', Whitespace, '#pop:3'),
+            include('key'),
+        ],
+        # SET's first argument after the key is a value, even if it is
+        # spelled like an option such as NX or EX.
+        'set-value': [
+            (r'[^\S\n]+', Whitespace),
+            (r'\n', Whitespace, '#pop:2'),
+            (r'"', String.Double, ('#pop', 'double-string')),
+            (r"'", String.Single, ('#pop', 'single-string')),
+            (_NUMBER + _END, Number, '#pop'),
+            (r'\S+', Text, '#pop'),
         ],
         'args': [
             (r'[^\S\n]+', Whitespace),
             (r'\n', Whitespace, '#pop'),
+            include('arg-values'),
+        ],
+        'reply-args': [
+            (r'[^\S\n]+', Whitespace),
+            (r'\n', Whitespace, '#pop'),
             include('replies'),
+            include('arg-values'),
+        ],
+        'arg-values': [
             (r'"', String.Double, 'double-string'),
             (r"'", String.Single, 'single-string'),
             (r'(?:[+-]?inf)' + _END, Number.Float),
