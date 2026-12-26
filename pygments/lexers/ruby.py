@@ -26,6 +26,12 @@ RUBY_OPERATORS = (
 )
 
 
+# blanks, comments and a word that would be a hash key ("nil: y") in other places
+RUBY_OPERAND = (r'((?:\s|#[^\n]*\n)*)([a-zA-Z_]\w*[!?]?)'
+                r'(?:(:)(?=\w)|(?=:(?!:)))')
+RUBY_OPERAND_TOKENS = (using(this), using(this), Punctuation)
+
+
 class RubyLexer(ExtendedRegexLexer):
     """
     For Ruby source code.
@@ -116,11 +122,12 @@ class RubyLexer(ExtendedRegexLexer):
             (words(RUBY_OPERATORS, prefix=r':@{0,2}'), String.Symbol),
             (r":'(\\\\|\\[^\\]|[^'\\])*'", String.Symbol),
             (r':"', String.Symbol, 'simple-sym'),
-            (r'([a-zA-Z_]\w*)(:)(?!:)',
-             bygroups(String.Symbol, Punctuation)),  # Since Ruby 1.9
             (r'"', String.Double, 'simple-string-double'),
             (r"'", String.Single, 'simple-string-single'),
             (r'(?<!\.)`', String.Backtick, 'simple-backtick'),
+            # the end of an expression comes before it: no %i[...], but an operator
+            (r'((?<=[)\]}"\'`])[ \t]*|(?<=\w)|(?<=\w[!?]))(%)(?=[iI]\W)',
+             bygroups(Whitespace, Operator)),
         ]
 
         # quoted string and symbol
@@ -155,7 +162,7 @@ class RubyLexer(ExtendedRegexLexer):
                 (r'[\\#' + bracecc + ']', String.Other),
                 (r'[^\\#' + bracecc + ']+', String.Other),
             ]
-            states['strings'].append((r'%[QWx]?' + lbrace, String.Other,
+            states['strings'].append((r'%[QWxI]?' + lbrace, String.Other,
                                       name+'-intp-string'))
             states[name+'-string'] = [
                 (r'\\[\\' + bracecc + ']', String.Other),
@@ -164,7 +171,7 @@ class RubyLexer(ExtendedRegexLexer):
                 (r'[\\#' + bracecc + ']', String.Other),
                 (r'[^\\#' + bracecc + ']+', String.Other),
             ]
-            states['strings'].append((r'%[qsw]' + lbrace, String.Other,
+            states['strings'].append((r'%[qswi]' + lbrace, String.Other,
                                       name+'-string'))
             states[name+'-regex'] = [
                 (r'\\[\\' + bracecc + ']', String.Regex),
@@ -206,13 +213,19 @@ class RubyLexer(ExtendedRegexLexer):
             (r'\A#!.+?$', Comment.Hashbang),
             (r'#.*?$', Comment.Single),
             (r'=begin\s.*?\n=end.*?$', Comment.Multiline),
+            # hash keys and keyword arguments (since Ruby 1.9), which can look
+            # like keywords and builtins.  The lookahead only makes it faster
+            # for all other words.
+            (r'(?!\w+[^\w!?:])([a-zA-Z_]\w*[!?]?)(:)(?!:)',
+             bygroups(String.Symbol, Punctuation)),
             # keywords
             (words((
-                'BEGIN', 'END', 'alias', 'begin', 'break', 'case', 'defined?',
+                'BEGIN', 'END', 'alias', 'begin', 'break', 'case',
                 'do', 'else', 'elsif', 'end', 'ensure', 'for', 'if', 'in', 'next', 'redo',
                 'rescue', 'raise', 'retry', 'return', 'super', 'then', 'undef',
                 'unless', 'until', 'when', 'while', 'yield'), suffix=r'\b'),
              Keyword),
+            (r'defined\?', Keyword),
             # start of function, class and module names
             (r'(module)(\s+)([a-zA-Z_]\w*'
              r'(?:::[a-zA-Z_]\w*)*)',
@@ -265,8 +278,9 @@ class RubyLexer(ExtendedRegexLexer):
             # empty string heredocs
             (r'(<<[-~]?)(["\'])()(\2)(.*?\n)', heredoc_callback),
             (r'__END__', Comment.Preproc, 'end-part'),
-            # multiline regex (after keywords or assignments)
-            (r'(?:^|(?<=[=<>~!:])|'
+            # multiline regex (after keywords or assignments).  The first lookahead
+            # only makes it faster.
+            (r'(?=\s*/)(?:^|(?<=[=<>~!:])|'
              r'(?<=[\s;]when\s)|'
              r'(?<=[\s;]or\s)|'
              r'(?<=[\s;]and\s)|'
@@ -295,6 +309,10 @@ class RubyLexer(ExtendedRegexLexer):
             # multiline regex (this time the funny no whitespace rule)
             (r'(\s+)(/)(?![\s=])', bygroups(Whitespace, String.Regex),
              'multiline-regex'),
+            # The operand of an operator is no hash key, here after a number or a
+            # variable: "1 ? nil: y"
+            (r'(\d\w*(?:\.\d\w*)?|(?:@@?|\$)\w+)(\s*)([/?])' + RUBY_OPERAND,
+             bygroups(using(this), Whitespace, Operator, *RUBY_OPERAND_TOKENS)),
             # lex numbers and ignore following regular expressions which
             # are division operators in fact (grrrr. i hate that. any
             # better ideas?)
@@ -336,6 +354,12 @@ class RubyLexer(ExtendedRegexLexer):
             (r'(\.|::)([a-zA-Z_]\w*[!?]?|[*%&^`~+\-/\[<>=])',
              bygroups(Operator, Name)),
             (r'[a-zA-Z_]\w*[!?]?', Name),
+            # The operand of an operator is no hash key: "x ? nil: y".  But a "?" or
+            # "!" right after a letter belongs to a method: "include? name: y".
+            (r'(?:((?<![^\W\d])\?|:)|'
+             r'((?<![^\W\d])![=~]?|[-+*/%=<&^~]{1,3}|<=>|(?<![=-])>[>=]?|'
+             r'\|\||\.{1,3}))' + RUBY_OPERAND,
+             bygroups(Punctuation, Operator, *RUBY_OPERAND_TOKENS)),
             (r'(\[|\]|\*\*|<<?|>>?|>=|<=|<=>|=~|={3}|'
              r'!~|&&?|\|\||\.{1,3})', Operator),
             (r'[-+/*%=<>&!^|~]=?', Operator),
@@ -346,7 +370,7 @@ class RubyLexer(ExtendedRegexLexer):
             (r'\(', Punctuation, 'defexpr'),
             (r'(?:([a-zA-Z_]\w*)(\.))?'  # optional scope name, like "self."
              r'('
-                r'[a-zA-Z\u0080-\uffff][a-zA-Z0-9_\u0080-\uffff]*[!?=]?'  # method name
+                r'[a-zA-Z_\u0080-\uffff][a-zA-Z0-9_\u0080-\uffff]*[!?=]?'  # method name
                 r'|!=|!~|=~|\*\*?|[-+!~]@?|[/%&|^]|<=>|<[<=]?|>[>=]?|===?'  # or operator override
                 r'|\[\]=?'  # or element reference/assignment override
                 r'|`'  # or the undocumented backtick override
