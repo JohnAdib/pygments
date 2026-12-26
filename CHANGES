@@ -473,6 +473,8 @@ Version 2.22.0
     formatters copy them unescaped into their output (HTML class attributes,
     the LaTeX ``\PY{...}`` argument) (#3590)
   * R: Recognize raw strings, such as ``r"(C:\new)"`` (#3741)
+  * R: Support the short function syntax ``\(x)``, and hexadecimal floats such
+    as ``0x1.8p3`` and ``0x1p-3`` (#3776)
   * R console: Keep a prompt line without any code, such as a lone ``>``, in
     its place before the output that follows it (#3460)
   * Registry: Lex a ``hex:`` or ``hex(n):`` value that continues on the next

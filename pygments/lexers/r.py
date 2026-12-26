@@ -101,6 +101,8 @@ class SLexer(RegexLexer):
             (r'(if|else|for|while|repeat|in|next|break|return|switch|function)'
              r'(?![\w.])',
              Keyword.Reserved),
+            # the short form of function
+            (r'\\(?=\s*\()', Keyword.Reserved),
         ],
         'operators': [
             (r'<<?-|->>?|-|==|<=|>=|\|>|<|>|&&?|!=|\|\|?|\?', Operator),
@@ -115,7 +117,8 @@ class SLexer(RegexLexer):
         ],
         'numbers': [
             # hex number
-            (r'0[xX][a-fA-F0-9]+([pP][0-9]+)?[Li]?', Number.Hex),
+            (r'0[xX][a-fA-F0-9]+((\.[a-fA-F0-9]*)?[pP][+-]?[0-9]+)?[Li]?',
+             Number.Hex),
             # decimal number
             (r'[+-]?([0-9]+(\.[0-9]+)?|\.[0-9]+|\.)([eE][+-]?[0-9]+)?[Li]?',
              Number),
