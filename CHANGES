@@ -833,6 +833,9 @@ Version 2.22.0
     a comma, and ends at the next one
   * Perl: Fix quadratic running time on many ``<<`` here-documents without
     a delimiter line; such a here-document runs to the end of the text
+  * Delphi, Portugol: Fix quadratic running time on many ``{`` or ``(*``
+    without a closing ``}`` or ``*)``; such a comment runs to the end of the
+    text
 
 - Other fixed bugs:
 

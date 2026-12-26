@@ -21,6 +21,9 @@ from pygments.lexers.modula2 import Modula2Lexer # noqa: F401
 
 __all__ = ['DelphiLexer', 'PortugolLexer']
 
+# a comment without its end ends at the end of the text
+_comment = r'\{.*?(?:\}|\Z)|\(\*.*?(?:\*\)|\Z)'
+
 
 class PortugolLexer(Lexer):
     """For Portugol, a Pascal dialect with keywords in Portuguese."""
@@ -437,7 +440,7 @@ class DelphiLexer(Lexer):
             if stack[-1] == 'initial':
                 if scanner.scan(r'\s+'):
                     token = Whitespace
-                elif not self.is_portugol and scanner.scan(r'\{.*?\}|\(\*.*?\*\)'):
+                elif not self.is_portugol and scanner.scan(_comment):
                     if scanner.match.startswith(('{$', '(*$')):
                         token = Comment.Preproc
                     else:
@@ -604,7 +607,7 @@ class DelphiLexer(Lexer):
                 elif scanner.scan(r'end'):
                     token = Keyword
                     stack.pop()
-                elif scanner.scan(r'\{.*?\}|\(\*.*?\*\)'):
+                elif scanner.scan(_comment):
                     if scanner.match.startswith(('{$', '(*$')):
                         token = Comment.Preproc
                     else:
