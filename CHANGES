@@ -572,6 +572,9 @@ Version 2.22.0
   * VHDL: Add the VHDL-2019 keywords ``view`` and ``private`` (#3104, #3235)
   * VHDL: Lex a tool directive, a line that starts with a grave accent, as for
     conditional analysis, as a preprocessor comment (#3436)
+  * VHDL: Recognize all graphic characters as character literals, such as
+    ``'A'``, ``'2'`` and ``' '``, and not only the ``std_logic`` values
+    (#3574)
   * VimL: Add the aliases ``vimscript`` and ``viml`` (#3193)
   * Wikitext: Lex the content of a ``<graph>`` tag as plain text, as for the
     other such tags (#3292)
