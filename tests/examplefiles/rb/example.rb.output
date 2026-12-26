@@ -4657,7 +4657,7 @@
 '\n\n        ' Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 'MOD_RUBY'    Name.Constant
 ')'           Punctuation
@@ -5791,7 +5791,7 @@
 '\n\n        ' Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@env'        Name.Variable.Instance
 '['           Operator
@@ -5825,7 +5825,7 @@
 '\n\n        ' Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@env'        Name.Variable.Instance
 '['           Operator
@@ -7093,7 +7093,7 @@
 '\n        '  Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 ' '           Text.Whitespace
 'str'         Name
 ' '           Text.Whitespace
@@ -8284,7 +8284,7 @@
 '\n\t\t'      Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@allowed'   Name.Variable.Class
 ')'           Punctuation
@@ -8311,7 +8311,7 @@
 '\n\n\t\t'    Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@list'      Name.Variable.Class
 ')'           Punctuation
@@ -8335,7 +8335,7 @@
 '\n\n\t\t'    Text.Whitespace
 'unless'      Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@type'      Name.Variable.Class
 ')'           Punctuation
@@ -9165,7 +9165,7 @@
 '\n\t\t'      Text.Whitespace
 'if'          Keyword
 ' '           Text.Whitespace
-'defined?'    Name
+'defined?'    Keyword
 '('           Punctuation
 '@@list'      Name.Variable.Class
 ')'           Punctuation

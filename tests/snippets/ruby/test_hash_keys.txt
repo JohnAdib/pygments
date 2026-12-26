@@ -1,0 +1,77 @@
+---input---
+{ id: 1, name: "x", email: nil, valid?: true }
+validates :name, presence: true, if: :guest?
+in { name:, id: }
+x ? nil: y
+
+---tokens---
+'{'           Punctuation
+' '           Text.Whitespace
+'id'          Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+','           Punctuation
+' '           Text.Whitespace
+'name'        Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'"'           Literal.String.Double
+'x'           Literal.String.Double
+'"'           Literal.String.Double
+','           Punctuation
+' '           Text.Whitespace
+'email'       Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+','           Punctuation
+' '           Text.Whitespace
+'valid?'      Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'true'        Keyword.Pseudo
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'validates'   Name
+' '           Text.Whitespace
+':name'       Literal.String.Symbol
+','           Punctuation
+' '           Text.Whitespace
+'presence'    Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'true'        Keyword.Pseudo
+','           Punctuation
+' '           Text.Whitespace
+'if'          Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+':guest?'     Literal.String.Symbol
+'\n'          Text.Whitespace
+
+'in'          Keyword
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'name'        Literal.String.Symbol
+':'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'id'          Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'x'           Name
+' '           Text.Whitespace
+'?'           Punctuation
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+':'           Punctuation
+' '           Text.Whitespace
+'y'           Name
+'\n'          Text.Whitespace

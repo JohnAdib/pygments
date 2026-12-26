@@ -116,8 +116,6 @@ class RubyLexer(ExtendedRegexLexer):
             (words(RUBY_OPERATORS, prefix=r':@{0,2}'), String.Symbol),
             (r":'(\\\\|\\[^\\]|[^'\\])*'", String.Symbol),
             (r':"', String.Symbol, 'simple-sym'),
-            (r'([a-zA-Z_]\w*)(:)(?!:)',
-             bygroups(String.Symbol, Punctuation)),  # Since Ruby 1.9
             (r'"', String.Double, 'simple-string-double'),
             (r"'", String.Single, 'simple-string-single'),
             (r'(?<!\.)`', String.Backtick, 'simple-backtick'),
@@ -157,6 +155,8 @@ class RubyLexer(ExtendedRegexLexer):
             ]
             states['strings'].append((r'%[QWx]?' + lbrace, String.Other,
                                       name+'-intp-string'))
+            states['strings'].append((r'(?<![\w)\]])%I' + lbrace, String.Other,
+                                      name+'-intp-string'))
             states[name+'-string'] = [
                 (r'\\[\\' + bracecc + ']', String.Other),
                 (lbrace, String.Other, '#push'),
@@ -165,6 +165,8 @@ class RubyLexer(ExtendedRegexLexer):
                 (r'[^\\#' + bracecc + ']+', String.Other),
             ]
             states['strings'].append((r'%[qsw]' + lbrace, String.Other,
+                                      name+'-string'))
+            states['strings'].append((r'(?<![\w)\]])%i' + lbrace, String.Other,
                                       name+'-string'))
             states[name+'-regex'] = [
                 (r'\\[\\' + bracecc + ']', String.Regex),
@@ -206,13 +208,19 @@ class RubyLexer(ExtendedRegexLexer):
             (r'\A#!.+?$', Comment.Hashbang),
             (r'#.*?$', Comment.Single),
             (r'=begin\s.*?\n=end.*?$', Comment.Multiline),
+            # hash keys and keyword arguments (since Ruby 1.9), which can look
+            # like keywords and builtins; but not "x ? nil: y".  The first
+            # lookahead only makes it faster for all other words.
+            (r'(?!\w+[^\w!?:])(?<!\s\?\s)([a-zA-Z_]\w*[!?]?)(:)(?!:)',
+             bygroups(String.Symbol, Punctuation)),
             # keywords
             (words((
-                'BEGIN', 'END', 'alias', 'begin', 'break', 'case', 'defined?',
+                'BEGIN', 'END', 'alias', 'begin', 'break', 'case',
                 'do', 'else', 'elsif', 'end', 'ensure', 'for', 'if', 'in', 'next', 'redo',
                 'rescue', 'raise', 'retry', 'return', 'super', 'then', 'undef',
                 'unless', 'until', 'when', 'while', 'yield'), suffix=r'\b'),
              Keyword),
+            (r'defined\?', Keyword),
             # start of function, class and module names
             (r'(module)(\s+)([a-zA-Z_]\w*'
              r'(?:::[a-zA-Z_]\w*)*)',
@@ -346,7 +354,7 @@ class RubyLexer(ExtendedRegexLexer):
             (r'\(', Punctuation, 'defexpr'),
             (r'(?:([a-zA-Z_]\w*)(\.))?'  # optional scope name, like "self."
              r'('
-                r'[a-zA-Z\u0080-\uffff][a-zA-Z0-9_\u0080-\uffff]*[!?=]?'  # method name
+                r'[a-zA-Z_\u0080-\uffff][a-zA-Z0-9_\u0080-\uffff]*[!?=]?'  # method name
                 r'|!=|!~|=~|\*\*?|[-+!~]@?|[/%&|^]|<=>|<[<=]?|>[>=]?|===?'  # or operator override
                 r'|\[\]=?'  # or element reference/assignment override
                 r'|`'  # or the undocumented backtick override

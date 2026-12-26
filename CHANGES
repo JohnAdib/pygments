@@ -478,6 +478,10 @@ Version 2.22.0
     ``1.5ri``, and accept uppercase prefixes and ``0o`` and ``0d``
   * Ruby: Do not lex ``#{...}`` in single-quoted strings as interpolation, and
     only ``\\`` and ``\'`` as escape sequences
+  * Ruby: Highlight hash keys and keyword arguments that look like a keyword or
+    a builtin, such as ``if:`` or ``name:``, as symbols, recognize ``%i[...]``
+    and ``%I[...]``, highlight ``defined?`` as a keyword, and recognize method
+    names with a leading underscore (#3792)
   * Ruby console: Recognize the prompts of RVM, which start with the version,
     such as ``3.3.0 :001 >``, and its continuation prompts (#448, #3511)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings

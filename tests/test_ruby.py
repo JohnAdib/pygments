@@ -22,12 +22,13 @@ def lexer():
         # Bare, un-scoped method names
         'a', 'A', 'z', 'Z', 'は', '\u0080', '\uffff',
         'aは0_', 'はA__9', '\u0080はa0_', '\uffff__99Z',
+        '_', '_a', '__a__',
 
         # Method names with trailing characters
         'aは!', 'はz?', 'はa=',
 
         # Scoped method names
-        'self.a', 'String.は_', 'example.AZ09_!',
+        'self.a', 'self._a', 'String.は_', 'example.AZ09_!',
 
         # Operator overrides
         '+', '+@', '-', '-@', '!', '!@', '~', '~@',
@@ -44,7 +45,7 @@ def test_positive_method_names(lexer, method_name):
     assert list(lexer.get_tokens(text))[-2] == (Name.Function, method_name.rpartition('.')[2])
 
 
-@pytest.mark.parametrize('method_name', ('1', '_', '<>', '<<=', '>>=', '&&', '||', '==?', '==!', '===='))
+@pytest.mark.parametrize('method_name', ('1', '<>', '<<=', '>>=', '&&', '||', '==?', '==!', '===='))
 def test_negative_method_names(lexer, method_name):
     """Validate negative method name parsing."""
 
