@@ -286,6 +286,8 @@ Version 2.22.0
     ``[trusted=yes]`` like other URIs (#2695, #3431)
   * Delphi: Fix a ``EndOfText`` error when the text ends after the name of a
     function (#3794)
+  * Delphi: Highlight compiler directives such as ``{$IFDEF DEBUG}`` and
+    ``(*$R+*)`` as preprocessor comments (#982, #3374)
   * Devicetree: Support macros and comments in byte strings, such as
     ``[FOO_BYTE 0F /* LUT0 */]`` (#3541)
   * Docker: Recognize the ``--platform`` option of ``FROM`` before the base
