@@ -354,6 +354,8 @@ Version 2.22.0
     multi-line list, as a string (#2844, #3579)
   * J: Lex primitives that are an operator followed by ``.`` or ``:`` as one
     operator (#1149, #3412)
+  * Java: Recognize floats with more than one digit before the exponent or
+    the suffix, such as ``12e3`` and ``1_000F`` (#3450)
   * Java: Lex octal escapes such as ``'\123'`` in character literals, and
     Unicode escapes with more than one ``u`` (``'\uuuu0041'``) (#3713)
   * Java: Lex ``module`` as a name unless it starts an actual module
