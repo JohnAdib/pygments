@@ -64,10 +64,12 @@ class GherkinLexer(RegexLexer):
             (blank_run_start + '(' + blank + r'+)(\|)(\s*$)',
              bygroups(Text, Keyword, Text), "#pop:2"),
             include('comments'),
-            (r"\\\|", Name.Variable),
             (blank_run_start + '(' + blank + r'*)(\|)',
              bygroups(Text, Keyword)),
-            (r"[^|]", Name.Variable),
+            # A column name is a variable; it can have blanks inside.
+            (rf'(?:\\\||[^|\s])+(?:{blank}+(?:\\\||[^|\s])+)*', Name.Variable),
+            (blank + '+', Text),
+            (r'\n', Text),
         ],
         'scenario_sections_on_stack': [
             (feature_element_keywords,
