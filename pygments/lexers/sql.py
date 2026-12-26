@@ -606,6 +606,10 @@ class SqlLexer(RegexLexer):
             (words(_sql_builtins.KEYWORDS, suffix=r'\b'), Keyword),
             (words(_sql_builtins.DATATYPES, suffix=r'\b'), Name.Builtin),
             (r'[+*/<>=~!@#%^&|`?-]', Operator),
+            # a dot after a name or another dot is not part of a number
+            (r'([0-9]+\.(?!\.)[0-9]*|(?<![\w"`\].])\.[0-9]+)(e[+-]?[0-9]+)?',
+             Number.Float),
+            (r'[0-9]+e[+-]?[0-9]+', Number.Float),
             (r'[0-9]+', Number.Integer),
             # TODO: Backslash escapes?
             (r"'(''|[^'])*'", String.Single),
