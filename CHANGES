@@ -590,6 +590,9 @@ Version 2.22.0
   * Ruby: Recognize hash keys and keyword arguments such as ``if:`` and
     ``name:``, ``%i[...]`` and ``%I[...]``, ``defined?``, and method names with
     a leading underscore (#3792)
+  * Ruby: Highlight ``#{...}`` and escape sequences in heredocs, special
+    variables such as ``#$1`` and escapes such as ``\u3042`` in strings, and
+    ``\#{`` in a regular expression as no interpolation (#3797)
   * Ruby console: Recognize the prompts of RVM, which start with the version,
     such as ``3.3.0 :001 >``, and its continuation prompts (#448, #3511)
   * Rust: Highlight C string literals (``c"..."``) and raw C strings
