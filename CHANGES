@@ -203,6 +203,8 @@ Version 2.22.0
     followed by blanks and a newline, as compilers do (#2258, #3130)
   * C++: Highlight the first method after an access specifier such as
     ``public:`` as a function; it was a plain name (#791, #3632)
+  * C#: Recognize the ``u8`` suffix of UTF-8 string literals, such as
+    ``"hello"u8`` (#3767)
   * Clojure: Recognize all number literals, such as ``0x1F``, ``42N``, ``1.5M``,
     ``1e-3``, ``2r1010``, ``017`` and ``+5`` (#3758)
   * COBOL: Lex a name that starts with digits, such as ``800-CURRENT-DATE`` or
