@@ -2,7 +2,9 @@
 { id: 1, name: "x", email: nil, valid?: true }
 validates :name, presence: true, if: :guest?
 in { name:, id: }
-x ? nil: y
+user => name:
+f { |id:, name: nil| }
+-> id:, name: nil { }
 
 ---tokens---
 '{'           Punctuation
@@ -66,12 +68,46 @@ x ? nil: y
 '}'           Punctuation
 '\n'          Text.Whitespace
 
-'x'           Name
+'user'        Name
 ' '           Text.Whitespace
-'?'           Punctuation
+'='           Operator
+'>'           Operator
 ' '           Text.Whitespace
-'nil'         Keyword.Pseudo
+'name'        Literal.String.Symbol
+':'           Punctuation
+'\n'          Text.Whitespace
+
+'f'           Name
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'|'           Operator
+'id'          Literal.String.Symbol
+':'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'name'        Literal.String.Symbol
 ':'           Punctuation
 ' '           Text.Whitespace
-'y'           Name
+'nil'         Keyword.Pseudo
+'|'           Operator
+' '           Text.Whitespace
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'-'           Operator
+'>'           Operator
+' '           Text.Whitespace
+'id'          Literal.String.Symbol
+':'           Punctuation
+','           Punctuation
+' '           Text.Whitespace
+'name'        Literal.String.Symbol
+':'           Punctuation
+' '           Text.Whitespace
+'nil'         Keyword.Pseudo
+' '           Text.Whitespace
+'{'           Punctuation
+' '           Text.Whitespace
+'}'           Punctuation
 '\n'          Text.Whitespace

@@ -3,6 +3,9 @@ only: %i[index show]
 %I(a_#{b} c)
 x%i==0
 x%i[0]
+foo!%i[0]
+"%d" %i[0]
+{}%i[0]
 
 ---tokens---
 'only'        Literal.String.Symbol
@@ -30,6 +33,34 @@ x%i[0]
 '\n'          Text.Whitespace
 
 'x'           Name
+'%'           Operator
+'i'           Name
+'['           Operator
+'0'           Literal.Number.Integer
+']'           Operator
+'\n'          Text.Whitespace
+
+'foo!'        Name
+'%'           Operator
+'i'           Name
+'['           Operator
+'0'           Literal.Number.Integer
+']'           Operator
+'\n'          Text.Whitespace
+
+'"'           Literal.String.Double
+'%d'          Literal.String.Double
+'"'           Literal.String.Double
+' '           Text.Whitespace
+'%'           Operator
+'i'           Name
+'['           Operator
+'0'           Literal.Number.Integer
+']'           Operator
+'\n'          Text.Whitespace
+
+'{'           Punctuation
+'}'           Punctuation
 '%'           Operator
 'i'           Name
 '['           Operator
