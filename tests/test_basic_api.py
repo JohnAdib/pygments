@@ -230,6 +230,14 @@ def test_pony_comment_without_newline():
     assert tokens == [(Token.Comment.Single, text)]
 
 
+@pytest.mark.parametrize('code', ['procedure i', 'function Foo',
+                                  'class procedure A.B'])
+def test_delphi_input_ends_after_function_name(code):
+    tokens = list(lexers.DelphiLexer(ensurenl=False).get_tokens(code))
+    assert ''.join(value for _, value in tokens) == code
+    assert tokens[-1][0] is Name.Function
+
+
 @pytest.mark.parametrize('cls', tuple(lexers._iter_lexerclasses(plugins=False)))
 def test_lexer_options(cls):
     if cls.__name__ == 'RawTokenLexer':
